@@ -31,30 +31,30 @@ const TicketsTable = ({ tickets, paginationTickets, setPaginationTickets, header
     <TableBody>
       {paginationTickets.map((ticket) => (
         <TableRow key={ticket.id}>
-          <Tablecell>{Number(ticket.id).toLocaleString("fa-IR")}</Tablecell>
-          <Tablecell>
+          <Tablecell card="hidden">{Number(ticket.id).toLocaleString("fa-IR")}</Tablecell>
+          <Tablecell card="title">
             <Link to={`/TicketsDetails/${ticket.id}`} className="font-semibold text-zinc-800 hover:text-teal-700">
               {ticket.title}
             </Link>
           </Tablecell>
-          <Tablecell>
+          <Tablecell label="کاربر">
             <div className="flex items-center gap-2.5 min-w-0">
               <img src={ticket.user.profile} alt={ticket.user.fullName} width={36} height={36} loading="lazy" decoding="async" className="size-9 rounded-full object-cover shrink-0" />
               <div className="min-w-0 leading-5">
-                <p className="font-medium text-zinc-800 truncate">{ticket.user.fullName}</p>
-                <p className="text-xs text-zinc-500 truncate" dir="ltr">{ticket.user.email}</p>
+                <p className="font-medium text-zinc-800 truncate max-md:overflow-visible max-md:whitespace-normal">{ticket.user.fullName}</p>
+                <p className="text-xs text-zinc-500 truncate max-md:overflow-visible max-md:whitespace-normal max-md:break-all max-md:text-end" dir="ltr">{ticket.user.email}</p>
               </div>
             </div>
           </Tablecell>
-          <Tablecell>{ticket.department}</Tablecell>
-          <Tablecell>
+          <Tablecell card="hidden">{ticket.department}</Tablecell>
+          <Tablecell label="اولویت">
             <span className={clsx("badge", priorityBadge[ticket.priority])}>{labelOf(ticketPriorities, ticket.priority)}</span>
           </Tablecell>
-          <Tablecell>
+          <Tablecell label="وضعیت">
             <span className={clsx("badge", statusBadge[ticket.status])}>{labelOf(ticketStatuses, ticket.status)}</span>
           </Tablecell>
-          <Tablecell>{ticket.updatedAt}</Tablecell>
-          <Tablecell>
+          <Tablecell card="hidden">{ticket.updatedAt}</Tablecell>
+          <Tablecell card="actions">
             <div className="flex items-center gap-2">
               <Link to={`/TicketsDetails/${ticket.id}`} aria-label="مشاهده تیکت" className="text-blue-500 text-lg hover:scale-110 transition-transform">
                 <HiOutlineEye />

@@ -74,20 +74,20 @@ function ProductsTable() {
         <TableBody>
           {lastproduct.map((product) => (
             <TableRow key={product.id}>
-              <Tablecell>{Number(product.id).toLocaleString('fa-IR')}</Tablecell>
-              <Tablecell>{product.title}</Tablecell>
+              <Tablecell card="hidden">{Number(product.id).toLocaleString('fa-IR')}</Tablecell>
+              <Tablecell card="title">{product.title}</Tablecell>
 
-              <Tablecell>
+              <Tablecell label="وضعیت نمایش">
                 <p className={clsx(product.isPublished ? "success-badge" : "danger-badge", "badge")}>
                     {product.isPublished ? "فعال" : "غیرفعال"}
                 </p>
               </Tablecell>
 
-              <Tablecell>
+              <Tablecell label="قیمت">
                 <p>{Number(product.price).toLocaleString('fa-IR')} تومان</p>
               </Tablecell>
 
-              <Tablecell>
+              <Tablecell card="actions">
                 <div className="flex items-center gap-2">
                   <RemoveIcon product={product} handler={removeModal}/>
                   <ChangeVisibilityIcon product={product} handler={changeVisibillity}/>

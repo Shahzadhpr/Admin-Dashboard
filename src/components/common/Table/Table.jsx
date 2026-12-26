@@ -8,8 +8,8 @@ const Table = (
   return (
     <div className="bg-white p-2 border-2 primary-border-color rounded-xl w-full overflow-hidden shadow-sm">
       <TableHeader header={header}/>
-      <div className="overflow-x-auto">
-        <div className="min-w-[920px]">{children}</div>
+      <div className="md:overflow-x-auto">
+        <div className="md:min-w-[920px]">{children}</div>
       </div>
 
       <Pagination

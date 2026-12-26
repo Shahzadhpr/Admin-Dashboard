@@ -27,24 +27,24 @@ const ProductsTableView = ({products, setProduct, paginationProduct, header, onR
         <TableBody>
           {paginationProduct.map((product) => (
             <TableRow key={product.id}>
-              <Tablecell>{Number(product.id).toLocaleString("fa-IR")}</Tablecell>
-              <Tablecell><span className="font-medium text-zinc-800">{product.title}</span></Tablecell>
-              <Tablecell>
+              <Tablecell card="hidden">{Number(product.id).toLocaleString("fa-IR")}</Tablecell>
+              <Tablecell card="title"><span className="font-medium text-zinc-800">{product.title}</span></Tablecell>
+              <Tablecell label="تصویر">
                 <img src={resolveProductImg(product.img)} alt={product.seo?.imageAlt || product.title} width={56} height={40} loading="lazy" decoding="async" className="h-10 w-14 rounded-md border primary-border-color object-cover" />
               </Tablecell>
 
-              <Tablecell>
+              <Tablecell label="وضعیت نمایش">
                 <p className={clsx(product.isPublished ? "success-badge" : "danger-badge", "badge")}>
                     {product.isPublished ? "فعال" : "غیرفعال"}
                 </p>
               </Tablecell>
 
-              <Tablecell>
+              <Tablecell label="قیمت">
                 <p>{Number(product.price).toLocaleString("fa-IR")} تومان</p>
               </Tablecell>
 
-              <Tablecell>{Number(product.entity).toLocaleString("fa-IR")}</Tablecell>
-              <Tablecell>
+              <Tablecell label="موجودی">{Number(product.entity).toLocaleString("fa-IR")}</Tablecell>
+              <Tablecell card="actions">
                 <div className="flex items-center gap-2">
                   <RemoveIcon product={product} handler={onRemove}/>
                   <ChangeVisibilityIcon product={product} handler={onToggleVisibility}/>

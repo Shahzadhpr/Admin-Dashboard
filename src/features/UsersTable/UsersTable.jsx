@@ -72,29 +72,29 @@ const UsersTable = ({ users, paginationUsers, setPaginationUsers, header, onEdit
       <TableBody>
         {paginationUsers.map((user) => (
           <TableRow key={user.id}>
-            <Tablecell>{Number(user.id).toLocaleString("fa-IR")}</Tablecell>
-            <Tablecell>
+            <Tablecell card="hidden">{Number(user.id).toLocaleString("fa-IR")}</Tablecell>
+            <Tablecell card="title">
               <div className="flex items-center gap-2.5 min-w-0">
                 <img src={user.profile} alt={user.fullName} width={36} height={36} loading="lazy" decoding="async" className="size-9 rounded-full object-cover shrink-0" />
                 <div className="min-w-0 leading-5">
-                  <p className="font-semibold text-zinc-800 truncate">{user.fullName}</p>
-                  <p className="text-xs text-zinc-500 truncate" dir="ltr">{user.email}</p>
+                  <p className="font-semibold text-zinc-800 truncate max-md:overflow-visible max-md:whitespace-normal">{user.fullName}</p>
+                  <p className="text-xs text-zinc-500 truncate max-md:overflow-visible max-md:whitespace-normal max-md:break-all max-md:text-end" dir="ltr">{user.email}</p>
                 </div>
               </div>
             </Tablecell>
-            <Tablecell><span dir="ltr">{user.phoneNumber}</span></Tablecell>
-            <Tablecell>
+            <Tablecell label="شماره تماس"><span dir="ltr" className="break-all">{user.phoneNumber}</span></Tablecell>
+            <Tablecell label="نقش">
               <span className={clsx("badge", roleBadge[user.role?.value] ?? roleBadge.USER)}>
                 {user.role?.label ?? "کاربر"}
               </span>
             </Tablecell>
-            <Tablecell>
+            <Tablecell label="وضعیت">
               <span className={clsx("badge", user.status === "INACTIVE" ? "danger-badge" : "success-badge")}>
                 {user.status === "INACTIVE" ? "غیرفعال" : "فعال"}
               </span>
             </Tablecell>
-            <Tablecell>{user.joinedAt ?? "—"}</Tablecell>
-            <Tablecell>
+            <Tablecell card="hidden">{user.joinedAt ?? "—"}</Tablecell>
+            <Tablecell card="actions">
               <div className="flex items-center gap-2">
                 <EditUser
                   key={`${user.id}-${user.fullName}-${user.role?.value}-${user.status}`}

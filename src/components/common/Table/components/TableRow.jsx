@@ -1,6 +1,10 @@
-function TableRow({children}) {
+// Below md each row is a card (title + key fields + actions, see Tablecell);
+// on md+ it is the same flex table row as before.
+function TableRow({ children }) {
   return (
-    <div className="flex *:min-h-14 *:py-2 *:flex *:items-center text-sm items-center *:px-3 flex-1 shrink! *:flex-1 *:shrink even:bg-zinc-100">{children}</div>
+    <div className="flex flex-col gap-2 rounded-xl border primary-border-color bg-zinc-50/70 p-3.5 text-sm shadow-sm md:flex-1 md:flex-row md:items-center md:gap-0 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:even:bg-zinc-100 md:*:flex md:*:min-h-14 md:*:flex-1 md:*:shrink md:*:items-center md:*:px-3 md:*:py-2">
+      {children}
+    </div>
   )
 }
 

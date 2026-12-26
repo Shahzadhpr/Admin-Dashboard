@@ -30,26 +30,26 @@ const CommentsTable = ({ comments, paginationComments, setPaginationComments, he
     <TableBody>
       {paginationComments.map((comment) => (
         <TableRow key={comment.id}>
-          <Tablecell>{Number(comment.id).toLocaleString("fa-IR")}</Tablecell>
-          <Tablecell>
+          <Tablecell card="hidden">{Number(comment.id).toLocaleString("fa-IR")}</Tablecell>
+          <Tablecell card="title">
             <div className="flex items-center gap-2.5 min-w-0">
               <img src={comment.user.profile} alt={comment.user.fullName} width={36} height={36} loading="lazy" decoding="async" className="size-9 rounded-full object-cover shrink-0" />
               <div className="min-w-0 leading-5">
-                <p className="font-medium text-zinc-800 truncate">{comment.user.fullName}</p>
-                <p className="text-xs text-zinc-500 truncate" dir="ltr">{comment.user.email}</p>
+                <p className="font-medium text-zinc-800 truncate max-md:overflow-visible max-md:whitespace-normal">{comment.user.fullName}</p>
+                <p className="text-xs text-zinc-500 truncate max-md:overflow-visible max-md:whitespace-normal max-md:break-all max-md:text-end" dir="ltr">{comment.user.email}</p>
               </div>
             </div>
           </Tablecell>
-          <Tablecell>{comment.product}</Tablecell>
-          <Tablecell><span className="line-clamp-2 leading-6">{comment.body}</span></Tablecell>
-          <Tablecell><Stars rating={comment.rating} /></Tablecell>
-          <Tablecell>
+          <Tablecell label="محصول">{comment.product}</Tablecell>
+          <Tablecell card="text" label="متن کامنت"><span className="line-clamp-2 leading-6">{comment.body}</span></Tablecell>
+          <Tablecell card="hidden"><Stars rating={comment.rating} /></Tablecell>
+          <Tablecell label="وضعیت">
             <span className={clsx("badge", statusBadge[comment.status])}>
               {commentStatuses.find((s) => s.value === comment.status)?.label}
             </span>
           </Tablecell>
-          <Tablecell>{comment.date}</Tablecell>
-          <Tablecell>
+          <Tablecell card="hidden">{comment.date}</Tablecell>
+          <Tablecell card="actions">
             <div className="flex items-center gap-1.5">
               <Modal
                 title="جزئیات کامنت"
