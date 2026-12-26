@@ -1,5 +1,4 @@
 import { useState } from "react";
-import clsx from "clsx";
 import { BiEdit } from "react-icons/bi";
 import { HiOutlineTrash } from "react-icons/hi";
 import Table from "../../components/common/Table/Table";
@@ -14,12 +13,6 @@ import UserFields from "./components/UserFields";
 import { AVATAR_URL } from "../../data/constants";
 import SafeImage from "../../components/common/SafeImage";
 import EmptyState, { emptyStateProps } from "../../components/common/EmptyState";
-
-const roleBadge = {
-  ADMIN: "text-violet-600 bg-violet-500/10 border-violet-500/20",
-  SUPPORT: "text-blue-600 bg-blue-500/10 border-blue-500/20",
-  USER: "text-zinc-600 bg-zinc-500/10 border-zinc-500/20",
-};
 
 function EditUser({ user, onEdit }) {
   const [draft, setDraft] = useState(user);
@@ -85,22 +78,13 @@ const UsersTable = ({ users, paginationUsers, setPaginationUsers, header, onEdit
                 </div>
               </div>
             </Tablecell>
-            <Tablecell label="شماره تماس"><span dir="ltr" className="break-all">{user.phoneNumber}</span></Tablecell>
-            <Tablecell label="نقش">
-              <span className={clsx("badge", roleBadge[user.role?.value] ?? roleBadge.USER)}>
-                {user.role?.label ?? "کاربر"}
-              </span>
-            </Tablecell>
-            <Tablecell label="وضعیت">
-              <span className={clsx("badge", user.status === "INACTIVE" ? "danger-badge" : "success-badge")}>
-                {user.status === "INACTIVE" ? "غیرفعال" : "فعال"}
-              </span>
-            </Tablecell>
-            <Tablecell card="hidden">{user.joinedAt ?? "—"}</Tablecell>
+            <Tablecell label="نام کاربری"><span dir="ltr" className="break-all">{user.userName}</span></Tablecell>
+            <Tablecell label="سن">{user.age === "" ? "—" : Number(user.age).toLocaleString("fa-IR")}</Tablecell>
+            <Tablecell label="شهر">{user.city || "—"}</Tablecell>
             <Tablecell card="actions">
               <div className="flex items-center gap-2">
                 <EditUser
-                  key={`${user.id}-${user.fullName}-${user.role?.value}-${user.status}`}
+                  key={`${user.id}-${user.fullName}-${user.userName}-${user.age}-${user.city}`}
                   user={user}
                   onEdit={onEdit}
                 />

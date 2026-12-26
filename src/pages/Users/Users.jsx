@@ -1,34 +1,34 @@
-import { createId } from "../../utils/id";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import SectionTitle from "../../components/common/SectionTitle";
 import Modal from "../../components/common/Modal";
 import UsersTable from "../../features/UsersTable/UsersTable";
 import UserFields from "../../features/UsersTable/components/UserFields";
-import usersData, { userRoles } from "../../data/users";
-import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
+import useApiResource from "../../hooks/useApiResource";
+import { usersApi } from "../../services/api";
+import { asList, asRecord, fromUser, toUser } from "../../services/mappers";
+import { ApiError, ApiLoading } from "../../components/common/ApiState";
 import { useToast } from "../../components/common/Toast";
 import SummaryCart from "../../features/Summaries/components/SummaryCart";
-import { HiCheckCircle, HiSupport, HiUsers } from "react-icons/hi";
-import { RiAdminFill } from "react-icons/ri";
+import { HiLocationMarker, HiMail, HiUserGroup, HiUsers } from "react-icons/hi";
 
 const emptyUser = () => ({
-  id: createId(),
+  firstname: "",
+  lastname: "",
   userName: "",
-  fullName: "",
-  phoneNumber: "",
   email: "",
-  role: userRoles[0],
-  status: "ACTIVE",
-  joinedAt: new Date().toLocaleDateString("fa-IR"),
-  profile: "/images/profile-avatar-user.jpg",
+  age: "",
+  city: "",
 });
 
 const isValidUser = (user, allUsers) =>
-  user.fullName.trim().length >= 3 &&
+  user.firstname.trim().length >= 2 &&
+  user.lastname.trim().length >= 2 &&
   user.userName.trim().length >= 3 &&
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email.trim()) &&
-  /^09\d{9}$/.test(user.phoneNumber.trim()) &&
+  Number(user.age) >= 1 &&
+  Number(user.age) <= 120 &&
+  user.city.trim().length >= 2 &&
   !allUsers.some(
     (item) => item.id !== user.id &&
       (item.userName.toLowerCase() === user.userName.trim().toLowerCase() ||
@@ -38,54 +38,97 @@ const isValidUser = (user, allUsers) =>
 function Users() {
   useTitle("کاربران");
   const { toast } = useToast();
-  const [allUsers, setAllUsers] = useLocalStorage("dashboard-users-v1", usersData);
+  const loadUsers = useCallback(
+    async () => asList(await usersApi.list()).map(toUser),
+    []
+  );
+  const { data: allUsers, setData: setAllUsers, loading, error, reload } =
+    useApiResource(loadUsers);
   const [paginationUsers, setPaginationUsers] = useState([]);
   const [search, setSearch] = useState("");
-  const [roleFilter, setRoleFilter] = useState("ALL");
+  const [cityFilter, setCityFilter] = useState("ALL");
   const [newUser, setNewUser] = useState(emptyUser);
-  const [error, setError] = useState("");
+  const [formError, setFormError] = useState("");
+
+  const cities = useMemo(
+    () => [...new Set(allUsers.map((u) => u.city).filter(Boolean))],
+    [allUsers]
+  );
 
   const filteredUsers = useMemo(() => {
     const query = search.trim().toLowerCase();
     return allUsers.filter((user) => {
-      const matchesRole = roleFilter === "ALL" || user.role?.value === roleFilter;
+      const matchesCity = cityFilter === "ALL" || user.city === cityFilter;
       const matchesSearch =
         !query ||
-        [user.fullName, user.userName, user.email, user.phoneNumber]
+        [user.fullName, user.userName, user.email, user.city]
           .join(" ")
           .toLowerCase()
           .includes(query);
-      return matchesRole && matchesSearch;
+      return matchesCity && matchesSearch;
     });
-  }, [allUsers, search, roleFilter]);
+  }, [allUsers, search, cityFilter]);
 
+  const ages = allUsers.map((u) => Number(u.age)).filter((age) => age > 0);
   const stats = [
     { title: "کل کاربران", value: allUsers.length, unit: "نفر", Icon: HiUsers },
-    { title: "مدیران", value: allUsers.filter((u) => u.role?.value === "ADMIN").length, unit: "نفر", Icon: RiAdminFill },
-    { title: "پشتیبانی", value: allUsers.filter((u) => u.role?.value === "SUPPORT").length, unit: "نفر", Icon: HiSupport },
-    { title: "کاربران فعال", value: allUsers.filter((u) => u.status !== "INACTIVE").length, unit: "نفر", Icon: HiCheckCircle },
+    { title: "شهرهای مختلف", value: cities.length, unit: "شهر", Icon: HiLocationMarker },
+    {
+      title: "میانگین سن",
+      value: ages.length ? Math.round(ages.reduce((a, b) => a + b, 0) / ages.length) : 0,
+      unit: "سال",
+      Icon: HiUserGroup,
+    },
+    { title: "دارای ایمیل", value: allUsers.filter((u) => u.email).length, unit: "نفر", Icon: HiMail },
   ];
 
-  const createUser = () => {
+  const createUser = async () => {
     if (!isValidUser(newUser, allUsers)) {
-      setError("اطلاعات را کامل و درست وارد کنید؛ نام کاربری و ایمیل نباید تکراری باشند و شماره تماس باید با 09 شروع شود.");
+      setFormError("اطلاعات را کامل و درست وارد کنید؛ نام کاربری و ایمیل نباید تکراری باشند و سن باید بین ۱ تا ۱۲۰ باشد.");
       return false;
     }
-    setError("");
-    setAllUsers((prev) => [...prev, { ...newUser, id: Math.max(0, ...prev.map((u) => Number(u.id) || 0)) + 1 }]);
-    toast({ title: "کاربر ایجاد شد", description: newUser.fullName });
-    setNewUser(emptyUser());
+    try {
+      const created = asRecord(await usersApi.create(fromUser(newUser)));
+      setFormError("");
+      if (created) {
+        setAllUsers((prev) => [...prev, toUser(created)]);
+      } else {
+        await reload();
+      }
+      toast({ title: "کاربر ایجاد شد", description: `${newUser.firstname} ${newUser.lastname}` });
+      setNewUser(emptyUser());
+    } catch (err) {
+      setFormError(err.message);
+      return false;
+    }
   };
 
-  const editUser = (updated) => {
-    if (!isValidUser(updated, allUsers)) return false;
-    setAllUsers((prev) => prev.map((user) => (user.id === updated.id ? updated : user)));
-    toast({ title: "تغییرات کاربر ذخیره شد", description: updated.fullName });
+  const editUser = async (updated) => {
+    if (!isValidUser(updated, allUsers)) {
+      toast({ title: "اطلاعات کاربر معتبر نیست", description: "همه فیلدها را کامل و درست وارد کنید." });
+      return false;
+    }
+    try {
+      const saved = asRecord(await usersApi.update(updated.id, fromUser(updated)));
+      setAllUsers((prev) =>
+        prev.map((user) => (user.id === updated.id ? toUser(saved ?? { ...fromUser(updated), id: updated.id, username: updated.userName }) : user))
+      );
+      toast({ title: "تغییرات کاربر ذخیره شد", description: updated.fullName });
+    } catch (err) {
+      toast({ title: "ذخیره تغییرات ناموفق بود", description: err.message });
+      return false;
+    }
   };
 
-  const removeUser = (id) => {
+  const removeUser = async (id) => {
     const index = allUsers.findIndex((user) => user.id === id);
     const removed = allUsers[index];
+    try {
+      await usersApi.remove(id);
+    } catch (err) {
+      toast({ title: "حذف کاربر ناموفق بود", description: err.message });
+      return false;
+    }
     setAllUsers((prev) => prev.filter((user) => user.id !== id));
     if (removed) {
       toast({
@@ -93,13 +136,24 @@ function Users() {
         description: removed.fullName,
         action: {
           label: "واگرد",
-          onClick: () =>
-            setAllUsers((prev) => {
-              if (prev.some((user) => user.id === id)) return prev;
-              const next = [...prev];
-              next.splice(Math.min(index, next.length), 0, removed);
-              return next;
-            }),
+          // Undo re-creates the user on the server (it gets a new id).
+          onClick: async () => {
+            try {
+              const created = asRecord(await usersApi.create(fromUser(removed)));
+              if (created) {
+                setAllUsers((prev) => {
+                  const next = [...prev];
+                  next.splice(Math.min(index, next.length), 0, toUser(created));
+                  return next;
+                });
+              } else {
+                await reload();
+              }
+              toast({ title: "کاربر بازگردانده شد", description: removed.fullName });
+            } catch (err) {
+              toast({ title: "بازگردانی ناموفق بود", description: err.message });
+            }
+          },
         },
       });
     }
@@ -119,7 +173,7 @@ function Users() {
       }
     >
       <UserFields user={newUser} onChange={setNewUser} />
-      {error && <p className="mt-4 text-sm text-red-500">{error}</p>}
+      {formError && <p role="alert" className="mt-4 text-sm text-red-500">{formError}</p>}
     </Modal>
   );
 
@@ -134,27 +188,33 @@ function Users() {
       </div>
 
       <section className="mt-6">
-        <UsersTable
-          users={filteredUsers}
-          paginationUsers={paginationUsers}
-          setPaginationUsers={setPaginationUsers}
-          onEdit={editUser}
-          onRemove={removeUser}
-          header={{
-            title: "کاربران",
-            searchValue: search,
-            onSearch: setSearch,
-            searchPlaceholder: "جستجوی نام، ایمیل یا شماره...",
-            filter: {
-              value: roleFilter,
-              onChange: setRoleFilter,
-              options: [
-                { label: "همه نقش‌ها", value: "ALL" },
-                ...userRoles.map((role) => ({ label: role.label, value: role.value })),
-              ],
-            },
-          }}
-        />
+        {loading ? (
+          <ApiLoading />
+        ) : error ? (
+          <ApiError message={error} onRetry={reload} />
+        ) : (
+          <UsersTable
+            users={filteredUsers}
+            paginationUsers={paginationUsers}
+            setPaginationUsers={setPaginationUsers}
+            onEdit={editUser}
+            onRemove={removeUser}
+            header={{
+              title: "کاربران",
+              searchValue: search,
+              onSearch: setSearch,
+              searchPlaceholder: "جستجوی نام، ایمیل یا شهر...",
+              filter: {
+                value: cityFilter,
+                onChange: setCityFilter,
+                options: [
+                  { label: "همه شهرها", value: "ALL" },
+                  ...cities.map((city) => ({ label: city, value: city })),
+                ],
+              },
+            }}
+          />
+        )}
       </section>
     </div>
   );

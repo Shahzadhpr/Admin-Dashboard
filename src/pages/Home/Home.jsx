@@ -7,21 +7,25 @@ import QuickOverview from "../../features/QuickOverview/QuickOverview";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
 import { products } from "../../data/products";
-import usersData from "../../data/users";
+import useApiResource from "../../hooks/useApiResource";
+import { usersApi } from "../../services/api";
+import { asList, toUser } from "../../services/mappers";
+import { useCallback } from "react";
 import ticketsData from "../../data/tickets";
 
 function Home() {
   useTitle("صفحه‌ی اصلی");
   const navigate = useNavigate();
   const [allProducts] = useLocalStorage("dashboard-products-v1", products);
-  const [allUsers] = useLocalStorage("dashboard-users-v1", usersData);
+  const loadUsers = useCallback(async () => asList(await usersApi.list()).map(toUser), []);
+  const { data: allUsers } = useApiResource(loadUsers);
   const [allTickets] = useLocalStorage("dashboard-tickets-v1", ticketsData);
 
   const counts = {
     productsLength: allProducts.length,
     usersLength: allUsers.length,
     ticketsLength: allTickets.length,
-    adminsLength: allUsers.filter((user) => user.role?.value === "ADMIN").length,
+    citiesLength: new Set(allUsers.map((user) => user.city).filter(Boolean)).size,
   };
 
   const CTAbutton = () => (

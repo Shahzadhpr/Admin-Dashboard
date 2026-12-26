@@ -1,12 +1,11 @@
 import { BiShoppingBag } from "react-icons/bi";
-import { HiDocumentText, HiUsers } from "react-icons/hi";
-import { RiAdminFill } from "react-icons/ri";
+import { HiDocumentText, HiLocationMarker, HiUsers } from "react-icons/hi";
 
 const generateSummaries = ({
   productsLength = 0,
   usersLength = 0,
   ticketsLength = 0,
-  adminsLength = 0,
+  citiesLength = 0,
 }) => {
   return [
     {
@@ -29,9 +28,9 @@ const generateSummaries = ({
     },
     {
       id: 4,
-      title: "تعداد مدیران",
-      value: adminsLength,
-      Icon: RiAdminFill,
+      title: "شهرهای کاربران",
+      value: citiesLength,
+      Icon: HiLocationMarker,
     },
   ];
 };
