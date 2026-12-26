@@ -216,7 +216,7 @@ const AddProductFields = ({ newProduct, onChange, errors = {}, onClearError }) =
           {field.type === "textarea" ? (
             <textarea
               placeholder={field.placeholder}
-              className={`${inputClass} min-h-[150px] resize-none py-3`}
+              className={`${inputClass} min-h-[110px] resize-none py-3`}
               value={newProduct[field.key]}
               onChange={(event) => {onChangeHandler(field.key, event.target.value)}}
             />

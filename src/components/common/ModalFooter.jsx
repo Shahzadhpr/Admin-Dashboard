@@ -7,7 +7,7 @@ const ModalFooter = ({onSubmit, onClose, submitLabel = "تایید"}) => {
     }
 
   return (
-    <div className="flex items-center gap-2 *:px-4 *:py-2 *:rounded-md *:text-white *:cursor-pointer *:text-sm *:transition-all *:duration-150">
+    <div className="flex items-center gap-2 *:px-5 *:min-h-11 *:rounded-md *:text-white *:cursor-pointer *:text-sm *:transition-all *:duration-150">
 
         <button type="button" onClick={submitHandler} className="primary-bg">
             <span>{submitLabel}</span>

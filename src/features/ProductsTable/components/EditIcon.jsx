@@ -51,6 +51,7 @@ const EditIcon = ({product, handler}) => {
 
   return (
     <Modal
+      size="lg"
       title="ویرایش محصول"
       submitLabel="ذخیره تغییرات"
       Trigger={<Trigger/>}

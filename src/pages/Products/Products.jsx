@@ -160,6 +160,7 @@ function Products() {
         </button>
 
         <Modal
+          size="lg"
           title="ایجاد محصول جدید"
           submitLabel="ایجاد محصول"
           onSubmit={createNewProduct}
