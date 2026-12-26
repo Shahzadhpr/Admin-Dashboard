@@ -6,6 +6,8 @@ import TicketFields from "../../features/TicketsTable/components/TicketFields";
 import ticketsData, { ticketStatuses } from "../../data/tickets";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
+import SummaryCart from "../../features/Summaries/components/SummaryCart";
+import { HiCheckCircle, HiInboxIn, HiLockClosed, HiTicket } from "react-icons/hi";
 
 const emptyTicket = () => ({
   title: "",
@@ -35,10 +37,10 @@ function Tickets() {
   }, [allTickets, search, statusFilter]);
 
   const stats = [
-    { title: "کل تیکت‌ها", value: allTickets.length },
-    { title: "تیکت‌های باز", value: allTickets.filter((t) => t.status === "OPEN").length },
-    { title: "پاسخ داده شده", value: allTickets.filter((t) => t.status === "ANSWERED").length },
-    { title: "بسته شده", value: allTickets.filter((t) => t.status === "CLOSED").length },
+    { title: "کل تیکت‌ها", value: allTickets.length, unit: "تیکت", Icon: HiTicket },
+    { title: "تیکت‌های باز", value: allTickets.filter((t) => t.status === "OPEN").length, unit: "تیکت", Icon: HiInboxIn },
+    { title: "پاسخ داده شده", value: allTickets.filter((t) => t.status === "ANSWERED").length, unit: "تیکت", Icon: HiCheckCircle },
+    { title: "بسته شده", value: allTickets.filter((t) => t.status === "CLOSED").length, unit: "تیکت", Icon: HiLockClosed },
   ];
 
   const createTicket = () => {
@@ -85,10 +87,7 @@ function Tickets() {
       <SectionTitle Title="لیست تیکت‌ها" Button={addButton} />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
         {stats.map((stat) => (
-          <article key={stat.title} className="bg-white border primary-border-color rounded-xl p-4 shadow-sm">
-            <p className="text-sm text-zinc-500">{stat.title}</p>
-            <p className="mt-2 text-2xl font-black text-zinc-900">{stat.value.toLocaleString("fa-IR")} <span className="text-sm font-medium text-zinc-500">تیکت</span></p>
-          </article>
+          <SummaryCart key={stat.title} {...stat} />
         ))}
       </div>
       <section className="mt-6">

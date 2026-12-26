@@ -7,6 +7,9 @@ import UserFields from "../../features/UsersTable/components/UserFields";
 import usersData, { userRoles } from "../../data/users";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
+import SummaryCart from "../../features/Summaries/components/SummaryCart";
+import { HiCheckCircle, HiSupport, HiUsers } from "react-icons/hi";
+import { RiAdminFill } from "react-icons/ri";
 
 const emptyUser = () => ({
   id: createId(),
@@ -55,10 +58,10 @@ function Users() {
   }, [allUsers, search, roleFilter]);
 
   const stats = [
-    { title: "کل کاربران", value: allUsers.length },
-    { title: "مدیران", value: allUsers.filter((u) => u.role?.value === "ADMIN").length },
-    { title: "پشتیبانی", value: allUsers.filter((u) => u.role?.value === "SUPPORT").length },
-    { title: "کاربران فعال", value: allUsers.filter((u) => u.status !== "INACTIVE").length },
+    { title: "کل کاربران", value: allUsers.length, unit: "نفر", Icon: HiUsers },
+    { title: "مدیران", value: allUsers.filter((u) => u.role?.value === "ADMIN").length, unit: "نفر", Icon: RiAdminFill },
+    { title: "پشتیبانی", value: allUsers.filter((u) => u.role?.value === "SUPPORT").length, unit: "نفر", Icon: HiSupport },
+    { title: "کاربران فعال", value: allUsers.filter((u) => u.status !== "INACTIVE").length, unit: "نفر", Icon: HiCheckCircle },
   ];
 
   const createUser = () => {
@@ -102,12 +105,7 @@ function Users() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
         {stats.map((stat) => (
-          <article key={stat.title} className="bg-white border primary-border-color rounded-xl p-4 shadow-sm">
-            <p className="text-sm text-zinc-500">{stat.title}</p>
-            <p className="mt-2 text-2xl font-black text-zinc-900">
-              {stat.value.toLocaleString("fa-IR")} <span className="text-sm font-medium text-zinc-500">نفر</span>
-            </p>
-          </article>
+          <SummaryCart key={stat.title} {...stat} />
         ))}
       </div>
 

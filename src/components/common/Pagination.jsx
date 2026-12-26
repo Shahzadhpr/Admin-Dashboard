@@ -33,7 +33,7 @@ const Pagination = ({item = [], setItem, itemPerPages = 10}) => {
             aria-current={currentPages === i ? "page" : undefined}
             onClick={() => changePage(i)}
             className={clsx(
-              "w-9 h-9 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer",
+              "min-w-11 h-11 px-2 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer",
               currentPages === i
                 ? "bg-teal-600 text-white shadow-sm"
                 : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -57,7 +57,7 @@ const Pagination = ({item = [], setItem, itemPerPages = 10}) => {
         type="button"
         aria-label="صفحه قبلی"
         className={clsx(
-          "text-xl p-1.5 rounded-full transition-all duration-200",
+          "text-xl size-11 flex-center rounded-full transition-all duration-200",
           currentPages === 1
             ? "text-gray-400 bg-gray-100 cursor-not-allowed"
             : "text-teal-600 bg-gray-100 hover:bg-gray-200 cursor-pointer"
@@ -74,7 +74,7 @@ const Pagination = ({item = [], setItem, itemPerPages = 10}) => {
         type="button"
         aria-label="صفحه بعدی"
         className={clsx(
-          "text-xl p-1.5 rounded-full transition-all duration-200",
+          "text-xl size-11 flex-center rounded-full transition-all duration-200",
           currentPages === pageCount
             ? "text-gray-400 bg-gray-100 cursor-not-allowed"
             : "text-teal-600 bg-gray-100 hover:bg-gray-200 cursor-pointer"

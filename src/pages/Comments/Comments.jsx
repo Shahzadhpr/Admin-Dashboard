@@ -4,6 +4,8 @@ import CommentsTable from "../../features/CommentsTable/CommentsTable";
 import commentsData, { commentStatuses } from "../../data/comments";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
+import SummaryCart from "../../features/Summaries/components/SummaryCart";
+import { HiChatAlt, HiCheckCircle, HiClock, HiXCircle } from "react-icons/hi";
 
 function Comments() {
   useTitle("کامنت‌ها");
@@ -23,10 +25,10 @@ function Comments() {
   }, [allComments, search, statusFilter]);
 
   const stats = [
-    { title: "کل کامنت‌ها", value: allComments.length },
-    { title: "در انتظار تایید", value: allComments.filter((c) => c.status === "PENDING").length },
-    { title: "تایید شده", value: allComments.filter((c) => c.status === "APPROVED").length },
-    { title: "رد شده", value: allComments.filter((c) => c.status === "REJECTED").length },
+    { title: "کل کامنت‌ها", value: allComments.length, unit: "کامنت", Icon: HiChatAlt },
+    { title: "در انتظار تایید", value: allComments.filter((c) => c.status === "PENDING").length, unit: "کامنت", Icon: HiClock },
+    { title: "تایید شده", value: allComments.filter((c) => c.status === "APPROVED").length, unit: "کامنت", Icon: HiCheckCircle },
+    { title: "رد شده", value: allComments.filter((c) => c.status === "REJECTED").length, unit: "کامنت", Icon: HiXCircle },
   ];
 
   return (
@@ -34,10 +36,7 @@ function Comments() {
       <SectionTitle Title="لیست کامنت‌ها" />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
         {stats.map((stat) => (
-          <article key={stat.title} className="bg-white border primary-border-color rounded-xl p-4 shadow-sm">
-            <p className="text-sm text-zinc-500">{stat.title}</p>
-            <p className="mt-2 text-2xl font-black text-zinc-900">{stat.value.toLocaleString("fa-IR")} <span className="text-sm font-medium text-zinc-500">کامنت</span></p>
-          </article>
+          <SummaryCart key={stat.title} {...stat} />
         ))}
       </div>
       <section className="mt-6">
