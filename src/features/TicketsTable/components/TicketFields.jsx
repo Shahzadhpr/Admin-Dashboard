@@ -19,7 +19,7 @@ const TicketFields = ({ ticket, onChange }) => {
       </div>
       <div>
         <label className="text-sm font-medium text-zinc-700">ایمیل کاربر</label>
-        <input type="email" dir="ltr" className={`${inputClass} text-left`} value={ticket.user.email} placeholder="example@mail.com"
+        <input type="email" dir="ltr" className={`${inputClass} text-start`} value={ticket.user.email} placeholder="example@mail.com"
           onChange={(e) => change("user", { ...ticket.user, email: e.target.value })} />
       </div>
       <div>

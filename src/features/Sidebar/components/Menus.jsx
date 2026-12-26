@@ -16,7 +16,7 @@ function Menus({menus, onNavigate}) {
                                     to={nav.href}
                                     onClick={onNavigate}
                                     end={nav.href === '/'} 
-                                    className={({isActive}) => clsx(isActive ? "relative before:absolute before:w-1 before:h-full before: rounded-l-full before:primary-bg before:-right-6 *:[svg]:text-teal-600! before:border-none bg-zinc-100/60" : "border-transparent!")}>
+                                    className={({isActive}) => clsx(isActive ? "relative before:absolute before:w-1 before:h-full before:rounded-e-full before:primary-bg before:-start-6 *:[svg]:text-teal-600! before:border-none bg-zinc-100/60" : "border-transparent!")}>
                                     <nav.icon />
                                     <span>{nav.title}</span>
                                   </NavLink>

@@ -22,7 +22,7 @@ const UserFields = ({ user, onChange }) => {
             type={field.type}
             dir={field.type === "email" || field.type === "tel" ? "ltr" : undefined}
             placeholder={field.placeholder}
-            className={`${inputClass} ${field.type === "email" || field.type === "tel" ? "text-left" : ""}`}
+            className={`${inputClass} ${field.type === "email" || field.type === "tel" ? "text-start" : ""}`}
             value={user[field.key] ?? ""}
             onChange={(event) => change(field.key, event.target.value)}
           />

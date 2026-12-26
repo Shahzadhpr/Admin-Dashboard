@@ -33,7 +33,7 @@ const Modal = ({Trigger, title, children, onSubmit, submitLabel}) => {
         aria-label={title}
         onClick={(event) => { if (event.target === event.currentTarget) setIsOpen(false) }}
         className={clsx(
-          "w-dvw h-dvh right-0 top-0 fixed z-50 bg-black/40 backdrop-blur-[2px] flex-center p-4 duration-300",
+          "w-dvw h-dvh inset-0 fixed z-50 bg-black/40 backdrop-blur-[2px] flex-center p-4 duration-300",
           isOpen ? "" : "invisible opacity-0 pointer-events-none"
         )}
       >
