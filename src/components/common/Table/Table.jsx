@@ -2,13 +2,15 @@ import Pagination from "../Pagination"
 import TableHeader from "./components/TableHeader"
 
 const Table = (
-  { header = { title: "لیست محصولات", Buttons: undefined }, 
-    pagination = { item: null, setItem: null, itemPerPages: null, }, children, }
+  { header = { title: "لیست محصولات", Buttons: undefined },
+    pagination = { item: [], setItem: () => {}, itemPerPages: 10, }, children, }
   ) => {
   return (
-    <div className="bg-white p-2 border-2 primary-border-color rounded-xl min-w-full! overflow-hidden">
+    <div className="bg-white p-2 border-2 primary-border-color rounded-xl w-full overflow-hidden shadow-sm">
       <TableHeader header={header}/>
-      <div>{children}</div>
+      <div className="overflow-x-auto">
+        <div className="min-w-[680px]">{children}</div>
+      </div>
 
       <Pagination
         item={pagination.item}

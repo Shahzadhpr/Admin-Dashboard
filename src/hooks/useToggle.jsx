@@ -1,14 +1,13 @@
-import { useState } from "react"
+import { useCallback, useState } from "react"
 
-const useToggle = (value) => {
+const useToggle = (value = false) => {
   const [state, setState] = useState(value)
 
-  const toggle = () => {
-    setState(!state);
-  };
+  const toggle = useCallback(() => {
+    setState((prev) => !prev)
+  }, [])
 
-  return [state, toggle]
-  
+  return [state, toggle, setState]
 }
 
 export default useToggle

@@ -1,21 +1,22 @@
-const ModalFooter = ({onSubmit, onClose}) => {
+const ModalFooter = ({onSubmit, onClose, submitLabel = "تایید"}) => {
 
     const submitHandler = () => {
-        onSubmit()
+        // onSubmit may return false to keep the modal open (e.g. validation).
+        if (onSubmit && onSubmit() === false) return
         onClose()
     }
 
   return (
-    <div className="flex items-center gap-2 *:p-2 *:rounded-md *:text-white *:cursor-pointer *:text-sm">
+    <div className="flex items-center gap-2 *:px-4 *:py-2 *:rounded-md *:text-white *:cursor-pointer *:text-sm *:transition-all *:duration-150">
 
-        <button onClick={submitHandler} className="bg-green-500">
-            <span>تایید</span>
+        <button type="button" onClick={submitHandler} className="primary-bg">
+            <span>{submitLabel}</span>
         </button>
 
-        <button onClick={onClose} className="bg-red-500">
+        <button type="button" onClick={onClose} className="bg-zinc-500 hover:opacity-90">
             <span>انصراف</span>
         </button>
-        
+
     </div>
   )
 }

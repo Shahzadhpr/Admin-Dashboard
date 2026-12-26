@@ -1,6 +1,6 @@
-function SectionTitle({ Title, Button, className = "text-2xl" }) {
+function SectionTitle({ Title, Button, className = "text-xl sm:text-2xl" }) {
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h2 className={`font-bold text-zinc-900 font-IRANSansX ${className}`}>
           {Title}
