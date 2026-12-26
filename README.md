@@ -168,6 +168,8 @@ Optimizations applied during the final polish pass:
 
 **Users and products are real:** they are loaded from and saved to the ReactJs-Cms backend API (`https://react-js-cms.iran.liara.run/api` by default; set `VITE_API_BASE_URL` in `.env` to point elsewhere — see `.env.example`). Create/edit/delete and the publish toggle call the API, undo re-creates the deleted record on the server, and failures show a Persian error state with retry instead of silently falling back to sample data.
 
+**Sample data:** to fill the dashboard with realistic Persian sample users/products on the real API, run `npm run seed` (or `node scripts/seed-sample-data.mjs`). It posts 10 sample users and 10 sample products to `VITE_API_BASE_URL` (Liara by default), skips records that already exist, and never deletes anything — safe to re-run.
+
 **Still local:** the API exposes no tickets, comments, dashboard-stats, or auth endpoints, so tickets/comments use Persian sample data in `localStorage`, and product image/SEO (no API fields) are stored client-side keyed by product id. There is no authentication yet — anyone with the link sees the panel. Auth plus tickets/comments endpoints are the next step for production use.
 
 &nbsp;

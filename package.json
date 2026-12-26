@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "oxlint src",
-    "test": "node --test \"src/**/*.test.js\""
+    "test": "node --test \"src/**/*.test.js\"",
+    "seed": "node scripts/seed-sample-data.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
