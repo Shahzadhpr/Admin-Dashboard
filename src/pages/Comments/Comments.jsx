@@ -4,11 +4,13 @@ import CommentsTable from "../../features/CommentsTable/CommentsTable";
 import commentsData, { commentStatuses } from "../../data/comments";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
+import { useToast } from "../../components/common/Toast";
 import SummaryCart from "../../features/Summaries/components/SummaryCart";
 import { HiChatAlt, HiCheckCircle, HiClock, HiXCircle } from "react-icons/hi";
 
 function Comments() {
   useTitle("کامنت‌ها");
+  const { toast } = useToast();
   const [allComments, setAllComments] = useLocalStorage("dashboard-comments-v1", commentsData);
   const [paginationComments, setPaginationComments] = useState([]);
   const [search, setSearch] = useState("");
@@ -44,9 +46,35 @@ function Comments() {
           comments={filteredComments}
           paginationComments={paginationComments}
           setPaginationComments={setPaginationComments}
-          onStatusChange={(id, status) =>
-            setAllComments((prev) => prev.map((c) => (c.id === id ? { ...c, status } : c)))}
-          onRemove={(id) => setAllComments((prev) => prev.filter((c) => c.id !== id))}
+          onStatusChange={(id, status) => {
+            const comment = allComments.find((c) => c.id === id);
+            setAllComments((prev) => prev.map((c) => (c.id === id ? { ...c, status } : c)));
+            toast({
+              title: status === "APPROVED" ? "کامنت تایید شد" : "کامنت رد شد",
+              description: comment?.user.fullName,
+            });
+          }}
+          onRemove={(id) => {
+            const index = allComments.findIndex((c) => c.id === id);
+            const removed = allComments[index];
+            setAllComments((prev) => prev.filter((c) => c.id !== id));
+            if (removed) {
+              toast({
+                title: "کامنت حذف شد",
+                description: removed.user.fullName,
+                action: {
+                  label: "واگرد",
+                  onClick: () =>
+                    setAllComments((prev) => {
+                      if (prev.some((c) => c.id === id)) return prev;
+                      const next = [...prev];
+                      next.splice(Math.min(index, next.length), 0, removed);
+                      return next;
+                    }),
+                },
+              });
+            }
+          }}
           header={{
             title: "کامنت‌ها",
             searchValue: search,

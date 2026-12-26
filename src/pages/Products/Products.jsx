@@ -9,6 +9,7 @@ import Modal from "../../components/common/Modal"
 import AddProductFields from "../../features/ProductsTable/components/AddProductFields"
 import useLocalStorage from "../../hooks/useLocalStorage"
 import useTitle from "../../hooks/useTitle"
+import { useToast } from "../../components/common/Toast"
 import {
   DEFAULT_PRODUCT_IMG,
   STORAGE_FULL_MESSAGE,
@@ -36,6 +37,7 @@ const emptyProduct = () => ({
 
 function Products() {
   useTitle("محصولات")
+  const { toast } = useToast()
 
   const [storedLayoutType, setLayoutType] = useLocalStorage("Layout", "TABLE") // GRID
   // Layouts saved under the old misspelled value still mean table view.
@@ -84,18 +86,46 @@ function Products() {
       return false
     }
     setFieldErrors({})
+    toast({ title: "محصول ایجاد شد", description: productToSave.title })
     setNewProduct(emptyProduct())
   }
 
-  const removeProduct = (id) =>
+  const removeProduct = (id) => {
+    const index = allProduct.findIndex((product) => product.id === id)
+    const removed = allProduct[index]
     setAllProduct((prev) => prev.filter((product) => product.id !== id))
+    if (removed) {
+      toast({
+        title: "محصول حذف شد",
+        description: removed.title,
+        action: {
+          label: "واگرد",
+          onClick: () =>
+            setAllProduct((prev) => {
+              if (prev.some((product) => product.id === id)) return prev
+              const next = [...prev]
+              next.splice(Math.min(index, next.length), 0, removed)
+              return next
+            }),
+        },
+      })
+    }
+  }
 
-  const toggleVisibility = (id) =>
+  const toggleVisibility = (id) => {
+    const product = allProduct.find((item) => item.id === id)
     setAllProduct((prev) =>
-      prev.map((product) =>
-        product.id === id ? { ...product, isPublished: !product.isPublished } : product
+      prev.map((item) =>
+        item.id === id ? { ...item, isPublished: !item.isPublished } : item
       )
     )
+    if (product) {
+      toast({
+        title: product.isPublished ? "محصول غیرفعال شد" : "محصول فعال شد",
+        description: product.title,
+      })
+    }
+  }
 
   const editProduct = (updated) => {
     if (!isValidProduct(updated)) {
@@ -112,6 +142,7 @@ function Products() {
       )
     )
     if (saved === false) return { field: "img", message: STORAGE_FULL_MESSAGE }
+    toast({ title: "تغییرات محصول ذخیره شد", description: productToSave.title })
   }
 
   // A ready element (not an inline component) so the create-product Modal

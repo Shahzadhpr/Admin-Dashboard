@@ -7,6 +7,7 @@ import UserFields from "../../features/UsersTable/components/UserFields";
 import usersData, { userRoles } from "../../data/users";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
+import { useToast } from "../../components/common/Toast";
 import SummaryCart from "../../features/Summaries/components/SummaryCart";
 import { HiCheckCircle, HiSupport, HiUsers } from "react-icons/hi";
 import { RiAdminFill } from "react-icons/ri";
@@ -36,6 +37,7 @@ const isValidUser = (user, allUsers) =>
 
 function Users() {
   useTitle("کاربران");
+  const { toast } = useToast();
   const [allUsers, setAllUsers] = useLocalStorage("dashboard-users-v1", usersData);
   const [paginationUsers, setPaginationUsers] = useState([]);
   const [search, setSearch] = useState("");
@@ -71,15 +73,37 @@ function Users() {
     }
     setError("");
     setAllUsers((prev) => [...prev, { ...newUser, id: Math.max(0, ...prev.map((u) => Number(u.id) || 0)) + 1 }]);
+    toast({ title: "کاربر ایجاد شد", description: newUser.fullName });
     setNewUser(emptyUser());
   };
 
   const editUser = (updated) => {
     if (!isValidUser(updated, allUsers)) return false;
     setAllUsers((prev) => prev.map((user) => (user.id === updated.id ? updated : user)));
+    toast({ title: "تغییرات کاربر ذخیره شد", description: updated.fullName });
   };
 
-  const removeUser = (id) => setAllUsers((prev) => prev.filter((user) => user.id !== id));
+  const removeUser = (id) => {
+    const index = allUsers.findIndex((user) => user.id === id);
+    const removed = allUsers[index];
+    setAllUsers((prev) => prev.filter((user) => user.id !== id));
+    if (removed) {
+      toast({
+        title: "کاربر حذف شد",
+        description: removed.fullName,
+        action: {
+          label: "واگرد",
+          onClick: () =>
+            setAllUsers((prev) => {
+              if (prev.some((user) => user.id === id)) return prev;
+              const next = [...prev];
+              next.splice(Math.min(index, next.length), 0, removed);
+              return next;
+            }),
+        },
+      });
+    }
+  };
 
   // Ready element (not an inline component) so the open Modal stays
   // mounted while typing in its form; see SectionTitle.

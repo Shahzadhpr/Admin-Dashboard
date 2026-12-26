@@ -6,6 +6,7 @@ import TicketFields from "../../features/TicketsTable/components/TicketFields";
 import ticketsData, { ticketStatuses } from "../../data/tickets";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
+import { useToast } from "../../components/common/Toast";
 import SummaryCart from "../../features/Summaries/components/SummaryCart";
 import { HiCheckCircle, HiInboxIn, HiLockClosed, HiTicket } from "react-icons/hi";
 
@@ -19,6 +20,7 @@ const emptyTicket = () => ({
 
 function Tickets() {
   useTitle("تیکت‌ها");
+  const { toast } = useToast();
   const [allTickets, setAllTickets] = useLocalStorage("dashboard-tickets-v1", ticketsData);
   const [paginationTickets, setPaginationTickets] = useState([]);
   const [search, setSearch] = useState("");
@@ -69,7 +71,30 @@ function Tickets() {
         messages: [{ id: `${id}-1`, author: "user", name: newTicket.user.fullName, body: newTicket.message.trim(), date: today }],
       }];
     });
+    toast({ title: "تیکت ثبت شد", description: newTicket.title.trim() });
     setNewTicket(emptyTicket());
+  };
+
+  const removeTicket = (id) => {
+    const index = allTickets.findIndex((ticket) => ticket.id === id);
+    const removed = allTickets[index];
+    setAllTickets((prev) => prev.filter((ticket) => ticket.id !== id));
+    if (removed) {
+      toast({
+        title: "تیکت حذف شد",
+        description: removed.title,
+        action: {
+          label: "واگرد",
+          onClick: () =>
+            setAllTickets((prev) => {
+              if (prev.some((ticket) => ticket.id === id)) return prev;
+              const next = [...prev];
+              next.splice(Math.min(index, next.length), 0, removed);
+              return next;
+            }),
+        },
+      });
+    }
   };
 
   // Ready element (not an inline component) so the open Modal stays
@@ -95,7 +120,7 @@ function Tickets() {
           tickets={filteredTickets}
           paginationTickets={paginationTickets}
           setPaginationTickets={setPaginationTickets}
-          onRemove={(id) => setAllTickets((prev) => prev.filter((t) => t.id !== id))}
+          onRemove={removeTicket}
           header={{
             title: "تیکت‌ها",
             searchValue: search,

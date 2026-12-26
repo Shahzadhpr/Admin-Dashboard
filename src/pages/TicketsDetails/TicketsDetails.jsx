@@ -10,9 +10,11 @@ import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
 import { AVATAR_URL } from "../../data/constants";
 import SafeImage from "../../components/common/SafeImage";
+import { useToast } from "../../components/common/Toast";
 
 function TicketsDetails() {
   useTitle("جزئیات تیکت");
+  const { toast } = useToast();
   const { id } = useParams();
   const [allTickets, setAllTickets] = useLocalStorage("dashboard-tickets-v1", ticketsData);
   const [reply, setReply] = useState("");
@@ -44,6 +46,7 @@ function TicketsDetails() {
       }],
     });
     setReply("");
+    toast({ title: "پاسخ ارسال شد" });
   };
 
   const selectClass = "h-10 rounded-lg border primary-border-color bg-zinc-50 px-3 text-sm outline-none cursor-pointer focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10";
@@ -97,12 +100,12 @@ function TicketsDetails() {
                 ارسال پاسخ
               </button>
               {ticket.status !== "CLOSED" ? (
-                <button type="button" onClick={() => updateTicket({ status: "CLOSED" })}
+                <button type="button" onClick={() => { updateTicket({ status: "CLOSED" }); toast({ title: "تیکت بسته شد" }); }}
                   className="px-5 py-2.5 text-sm rounded-md border primary-border-color bg-white text-zinc-700 hover:bg-zinc-50 cursor-pointer">
                   بستن تیکت
                 </button>
               ) : (
-                <button type="button" onClick={() => updateTicket({ status: "OPEN" })}
+                <button type="button" onClick={() => { updateTicket({ status: "OPEN" }); toast({ title: "تیکت دوباره باز شد" }); }}
                   className="px-5 py-2.5 text-sm rounded-md border primary-border-color bg-white text-zinc-700 hover:bg-zinc-50 cursor-pointer">
                   باز کردن دوباره
                 </button>
