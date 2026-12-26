@@ -70,7 +70,9 @@ function Tickets() {
     setNewTicket(emptyTicket());
   };
 
-  const AddButton = () => (
+  // Ready element (not an inline component) so the open Modal stays
+  // mounted while typing in its form; see SectionTitle.
+  const addButton = (
     <Modal title="ایجاد تیکت جدید" submitLabel="ثبت تیکت" onSubmit={createTicket}
       Trigger={<button type="button" className="text-white primary-bg px-4 py-2 text-sm cursor-pointer hover:opacity-90 rounded-md">تیکت جدید</button>}>
       <TicketFields ticket={newTicket} onChange={setNewTicket} />
@@ -80,7 +82,7 @@ function Tickets() {
 
   return (
     <div className="container pb-16">
-      <SectionTitle Title="لیست تیکت‌ها" Button={AddButton} />
+      <SectionTitle Title="لیست تیکت‌ها" Button={addButton} />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
         {stats.map((stat) => (
           <article key={stat.title} className="bg-white border primary-border-color rounded-xl p-4 shadow-sm">

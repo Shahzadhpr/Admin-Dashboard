@@ -78,7 +78,9 @@ function Users() {
 
   const removeUser = (id) => setAllUsers((prev) => prev.filter((user) => user.id !== id));
 
-  const AddButton = () => (
+  // Ready element (not an inline component) so the open Modal stays
+  // mounted while typing in its form; see SectionTitle.
+  const addButton = (
     <Modal
       title="ایجاد کاربر جدید"
       submitLabel="ایجاد کاربر"
@@ -96,7 +98,7 @@ function Users() {
 
   return (
     <div className="container pb-16">
-      <SectionTitle Title="لیست کاربران" Button={AddButton} />
+      <SectionTitle Title="لیست کاربران" Button={addButton} />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
         {stats.map((stat) => (
