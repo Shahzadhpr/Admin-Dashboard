@@ -1,30 +1,28 @@
-import { Outlet } from "react-router"
+import { useState } from "react"
+import { Outlet, ScrollRestoration } from "react-router"
 import Sidebar from "../../features/Sidebar/Sidebar"
 import Topbar from "../../features/Topbar/Topbar"
 import BackgroundOverlay from "../common/BackgroundOverlay"
 
-function dashboardLayout() {
+function DashboardLayout() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+
   return (
-    
-    <main id="root" className="flex">
+    <main className="flex min-h-dvh">
+        <ScrollRestoration />
+        <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
-        <Sidebar/>
+        <section className="grow min-w-0 flex flex-col">
+            <Topbar onOpenSidebar={() => setIsSidebarOpen(true)} />
 
-        <section className="grow *:px-6">
-            <Topbar/>
-            
-            <div id="content" className="mt6 container m-auto">
-                <div className="relative z-10">
-                  <Outlet/>
-                </div>
+            <div id="content" className="relative z-10 grow px-3 sm:px-6 pt-6">
+                <Outlet/>
             </div>
 
             <BackgroundOverlay/>
         </section>
-
     </main>
-    
   )
 }
 
-export default dashboardLayout
+export default DashboardLayout

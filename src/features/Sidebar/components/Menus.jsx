@@ -1,7 +1,7 @@
 import clsx from "clsx"
 import {NavLink} from "react-router"
 
-function Menus({menus}) {
+function Menus({menus, onNavigate}) {
 
     return (    
       <div className="space-y-3 mt-6">  
@@ -13,7 +13,9 @@ function Menus({menus}) {
                           {menu.items.map(nav => (
                                   <NavLink 
                                     key={nav.id} 
-                                    to={nav.href} 
+                                    to={nav.href}
+                                    onClick={onNavigate}
+                                    end={nav.href === '/'} 
                                     className={({isActive}) => clsx(isActive ? "relative before:absolute before:w-1 before:h-full before: rounded-l-full before:primary-bg before:-right-6 *:[svg]:text-teal-600! before:border-none bg-zinc-100/60" : "border-transparent!")}>
                                     <nav.icon />
                                     <span>{nav.title}</span>

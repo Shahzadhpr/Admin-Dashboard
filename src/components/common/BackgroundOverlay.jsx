@@ -1,6 +1,6 @@
 const BackgroundOverlay = () => {
   return (
-    <div className="min-h-screen w-full bg-white opacity-50 fixed size-full">
+    <div className="fixed inset-0 z-0 bg-white/50 pointer-events-none" aria-hidden="true">
       <div
         className="fixed size-full inset-0 z-0"
         style={{

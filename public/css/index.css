@@ -5,7 +5,7 @@
 }
 
 @utility container{
-  @apply my-0 my-auto p-2.5;
+  @apply mx-auto w-full max-w-[1440px];
 }
 
 @utility primary-border-color {
@@ -21,7 +21,7 @@
 }
 
 body {
-  @apply overflow-x-hidden! font-IRANSansX;
+  @apply overflow-x-hidden font-IRANSansX bg-zinc-50 text-zinc-900 antialiased;
 }
 
 .pagination-button {
@@ -62,6 +62,14 @@ body {
   &.danger-badge {
     @apply bg-red-500/10 text-red-500;
   }
+
+  &.warning-badge {
+    @apply bg-amber-500/10 text-amber-600;
+  }
+
+  &.info-badge {
+    @apply bg-blue-500/10 text-blue-600;
+  }
 }
 
 
@@ -71,8 +79,8 @@ body {
 
 
 ::-webkit-scrollbar {
-  @apply rounded-full overflow-hidden!;
-  width: 0px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -85,9 +93,9 @@ body {
   @apply bg-teal-500/40
 }
 
- ::-webkit-scrollbar-thumb:horizontal{
-        background: red;
-        border-radius: 1px;
+::-webkit-scrollbar-thumb:horizontal{
+        @apply bg-teal-500/40;
+        border-radius: 999px;
  }
 
 ::selection {
