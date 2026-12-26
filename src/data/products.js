@@ -16,6 +16,10 @@ export const productsAllTableHeadRow = [
   "عملیات",
 ];
 
+const STATIC_DESCRIPTION =
+  "گوشی هوشمندی با نمایشگر باکیفیت، دوربین قدرتمند و باتری بادوام؛ انتخابی مناسب برای استفاده روزمره، عکاسی و اجرای روان برنامه‌ها.";
+const STATIC_PRODUCT_IMG = "/images/product-img.png";
+
 // Previous sample catalog, shown alongside real API products so the
 // dashboard never looks empty. Sample records stay local (source: "sample").
 export const sampleProducts = [
