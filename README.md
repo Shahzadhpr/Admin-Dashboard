@@ -199,9 +199,6 @@ There is no backend and no authentication yet — anyone opening the demo sees t
 
 &nbsp;
 
-## 📸 Screenshots
-
-<img width="1920" height="2703" alt="Admin Dashboard screenshot" src="https://github.com/user-attachments/assets/8efdb0ca-505c-463c-8b0a-5b5e4c8ffd5e" />
 
 &nbsp;
 
