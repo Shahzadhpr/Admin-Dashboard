@@ -16,6 +16,8 @@ import {
   emptySeo,
   seoDefaults,
 } from "../productSeo";
+import { PRODUCT_IMG } from "../../../assets/defaultProductImage";
+import SafeImage from "../../../components/common/SafeImage";
 
 const AddPruductFildes = ({ newProduct, onChange, errors = {}, onClearError }) => {
   const [imageError, setImageError] = useState("");
@@ -135,8 +137,9 @@ const AddPruductFildes = ({ newProduct, onChange, errors = {}, onClearError }) =
         </label>
 
         <div className="mt-2 flex flex-wrap items-center gap-4">
-          <img
+          <SafeImage
             src={resolveProductImg(newProduct.img)}
+            fallbackSrc={PRODUCT_IMG}
             alt={
               newProduct.title
                 ? `عکس ${newProduct.title}`
@@ -144,8 +147,8 @@ const AddPruductFildes = ({ newProduct, onChange, errors = {}, onClearError }) =
             }
             width={112}
             height={112}
-            decoding="async"
-            className="size-28 shrink-0 rounded-lg border primary-border-color bg-zinc-50 object-cover"
+            loading="eager"
+            frameClassName="size-28 rounded-lg border primary-border-color"
           />
 
           <div className="flex min-w-44 flex-1 flex-col items-start gap-2">

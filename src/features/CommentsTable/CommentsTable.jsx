@@ -9,6 +9,8 @@ import TableRow from "../../components/common/Table/components/TableRow";
 import Tablecell from "../../components/common/Table/components/Tablecell";
 import Modal from "../../components/common/Modal";
 import { commentStatuses, commentsTableHeadRow } from "../../data/comments";
+import { AVATAR_URL } from "../../data/constants";
+import SafeImage from "../../components/common/SafeImage";
 
 const statusBadge = {
   PENDING: "text-amber-600 bg-amber-500/10 border-amber-500/20",
@@ -33,7 +35,7 @@ const CommentsTable = ({ comments, paginationComments, setPaginationComments, he
           <Tablecell card="hidden">{Number(comment.id).toLocaleString("fa-IR")}</Tablecell>
           <Tablecell card="title">
             <div className="flex items-center gap-2.5 min-w-0">
-              <img src={comment.user.profile} alt={comment.user.fullName} width={36} height={36} loading="lazy" decoding="async" className="size-9 rounded-full object-cover shrink-0" />
+              <SafeImage src={comment.user.profile} fallbackSrc={AVATAR_URL} alt={`عکس پروفایل ${comment.user.fullName}`} width={36} height={36} frameClassName="size-9 rounded-full" />
               <div className="min-w-0 leading-5">
                 <p className="font-medium text-zinc-800 truncate max-md:overflow-visible max-md:whitespace-normal">{comment.user.fullName}</p>
                 <p className="text-xs text-zinc-500 truncate max-md:overflow-visible max-md:whitespace-normal max-md:break-all max-md:text-end" dir="ltr">{comment.user.email}</p>

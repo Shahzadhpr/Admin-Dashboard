@@ -5,20 +5,22 @@ import RemoveIcon from "../../ProductsTable/components/RemoveIcon";
 import ChangeVisibilityIcon from "../../ProductsTable/components/ChangeVisibilityIcon";
 import EditIcon from "../../ProductsTable/components/EditIcon";
 import { resolveProductImg } from "../../ProductsTable/productImage";
+import { PRODUCT_IMG } from "../../../assets/defaultProductImage";
+import SafeImage from "../../../components/common/SafeImage";
 
 const ProductCard = ({ product, onRemove, onToggleVisibility, onEdit }) => {
   return (
     <article className="group w-full overflow-hidden rounded-xl border primary-border-color bg-white p-4 space-y-3 transition-all duration-300 hover:-translate-y-1.5 hover:border-teal-300 hover:shadow-xl hover:shadow-teal-500/10">
       
       <header className="h-[200px] w-full overflow-hidden rounded-lg">
-        <img
+        <SafeImage
           src={resolveProductImg(product.img)}
-          className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-          alt={product.seo?.imageAlt || product.title}
+          fallbackSrc={PRODUCT_IMG}
+          alt={product.seo?.imageAlt || `عکس محصول ${product.title}`}
           width={640}
           height={360}
-          loading="lazy"
-          decoding="async"
+          frameClassName="size-full"
+          imgClassName="transition-transform duration-500 ease-out group-hover:scale-110"
         />
       </header>
 

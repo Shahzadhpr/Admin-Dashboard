@@ -11,6 +11,8 @@ import Tablecell from "../../components/common/Table/components/Tablecell";
 import Modal from "../../components/common/Modal";
 import { usersTableHeadRow } from "../../data/users";
 import UserFields from "./components/UserFields";
+import { AVATAR_URL } from "../../data/constants";
+import SafeImage from "../../components/common/SafeImage";
 
 const roleBadge = {
   ADMIN: "text-violet-600 bg-violet-500/10 border-violet-500/20",
@@ -75,7 +77,7 @@ const UsersTable = ({ users, paginationUsers, setPaginationUsers, header, onEdit
             <Tablecell card="hidden">{Number(user.id).toLocaleString("fa-IR")}</Tablecell>
             <Tablecell card="title">
               <div className="flex items-center gap-2.5 min-w-0">
-                <img src={user.profile} alt={user.fullName} width={36} height={36} loading="lazy" decoding="async" className="size-9 rounded-full object-cover shrink-0" />
+                <SafeImage src={user.profile} fallbackSrc={AVATAR_URL} alt={`عکس پروفایل ${user.fullName}`} width={36} height={36} frameClassName="size-9 rounded-full" />
                 <div className="min-w-0 leading-5">
                   <p className="font-semibold text-zinc-800 truncate max-md:overflow-visible max-md:whitespace-normal">{user.fullName}</p>
                   <p className="text-xs text-zinc-500 truncate max-md:overflow-visible max-md:whitespace-normal max-md:break-all max-md:text-end" dir="ltr">{user.email}</p>

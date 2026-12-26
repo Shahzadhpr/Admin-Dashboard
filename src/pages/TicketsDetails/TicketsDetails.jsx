@@ -9,6 +9,7 @@ import { labelOf, priorityBadge, statusBadge } from "../../features/TicketsTable
 import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
 import { AVATAR_URL } from "../../data/constants";
+import SafeImage from "../../components/common/SafeImage";
 
 function TicketsDetails() {
   useTitle("جزئیات تیکت");
@@ -61,14 +62,13 @@ function TicketsDetails() {
           <div className="space-y-4">
             {ticket.messages.map((message) => (
               <article key={message.id} className={clsx("flex gap-3", message.author === "support" && "flex-row-reverse")}>
-                <img
+                <SafeImage
                   src={message.author === "support" ? AVATAR_URL : ticket.user.profile}
-                  alt={message.name}
+                  fallbackSrc={AVATAR_URL}
+                  alt={`عکس پروفایل ${message.name}`}
                   width={40}
                   height={40}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-10 rounded-full object-cover shrink-0"
+                  frameClassName="size-10 rounded-full"
                 />
                 <div className={clsx(
                   "max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-3",
@@ -113,7 +113,7 @@ function TicketsDetails() {
 
         <aside className="bg-white border primary-border-color rounded-xl p-5 shadow-sm space-y-5">
           <div className="flex items-center gap-3">
-            <img src={ticket.user.profile} alt={ticket.user.fullName} width={48} height={48} loading="lazy" decoding="async" className="size-12 rounded-full object-cover" />
+            <SafeImage src={ticket.user.profile} fallbackSrc={AVATAR_URL} alt={`عکس پروفایل ${ticket.user.fullName}`} width={48} height={48} frameClassName="size-12 rounded-full" />
             <div className="min-w-0">
               <p className="font-bold text-zinc-900 truncate">{ticket.user.fullName}</p>
               <p className="text-xs text-zinc-500 truncate" dir="ltr">{ticket.user.email}</p>

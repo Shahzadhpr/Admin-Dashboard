@@ -1,4 +1,5 @@
 import { AVATAR_URL } from "../../../data/constants";
+import SafeImage from "../../../components/common/SafeImage";
 
 function Profile() {
   return (
@@ -6,13 +7,14 @@ function Profile() {
       tabIndex="0"
       className="flex focus-within:ring-2 focus-within:ring-black/20 cursor-pointer items-center gap-2 select-none p-3 hover:bg-black/5 rounded-md duration-150">
       <div className="size-10">
-        <img
-          className="size-full rounded-full object-cover"
+        <SafeImage
           src={AVATAR_URL}
+          fallbackSrc={AVATAR_URL}
           alt="عکس پروفایل مدیر"
           width={40}
           height={40}
-          decoding="async"
+          loading="eager"
+          frameClassName="size-full rounded-full"
         />
       </div>
       <div className="hidden sm:block">
