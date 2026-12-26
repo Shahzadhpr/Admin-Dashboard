@@ -1,3 +1,4 @@
+import { createId } from "../../utils/id";
 import { useMemo, useState } from "react";
 import SectionTitle from "../../components/common/SectionTitle";
 import Modal from "../../components/common/Modal";
@@ -8,7 +9,7 @@ import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
 
 const emptyUser = () => ({
-  id: crypto.randomUUID(),
+  id: createId(),
   userName: "",
   fullName: "",
   phoneNumber: "",

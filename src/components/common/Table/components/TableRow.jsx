@@ -1,6 +1,6 @@
 function TableRow({children}) {
   return (
-    <div className="flex *:h-14 *:flex *:items-center text-sm items-center *:px-3 flex-1 shrink! *:flex-1 *:shrink even:bg-zinc-100">{children}</div>
+    <div className="flex *:min-h-14 *:py-2 *:flex *:items-center text-sm items-center *:px-3 flex-1 shrink! *:flex-1 *:shrink even:bg-zinc-100">{children}</div>
   )
 }
 
