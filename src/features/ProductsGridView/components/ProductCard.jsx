@@ -73,7 +73,7 @@ const ProductCard = ({ product, onRemove, onToggleVisibility, onEdit }) => {
 
         <div className="flex cursor-pointer items-center gap-1 text-lg transition-all duration-300 group-hover:text-teal-700">
             <div className="flex items-center gap-2 text-lg text-zinc-500">
-                <EditIcon key={`${product.id}-${product.title}-${product.price}`} product={product} handler={onEdit} />
+                <EditIcon key={`${product.id}-${product.title}-${product.price}-${product.img?.length ?? 0}`} product={product} handler={onEdit} />
                 <ChangeVisibilityIcon product={product} handler={onToggleVisibility} />
                 <RemoveIcon product={product} handler={onRemove} />
             </div>

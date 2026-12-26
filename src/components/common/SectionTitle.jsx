@@ -9,7 +9,10 @@ function SectionTitle({ Title, Button, className = "text-xl sm:text-2xl" }) {
 
       {Button && (
         <div className="flex items-center gap-3">
-          <Button />
+          {/* Accept a ready element as well as a component: an element keeps
+              its subtree (e.g. an open Modal) mounted across re-renders,
+              while a component defined inline in the page remounts. */}
+          {typeof Button === "function" ? <Button /> : Button}
         </div>
       )}
     </div>

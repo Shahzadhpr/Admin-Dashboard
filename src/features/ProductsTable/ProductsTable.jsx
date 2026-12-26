@@ -14,6 +14,7 @@ import { MdOpenInNew } from "react-icons/md"
 import clsx from "clsx"
 import { useState } from "react"
 import useLocalStorage from "../../hooks/useLocalStorage"
+import { STORAGE_FULL_MESSAGE } from "./productImage"
 
 function ProductsTable() {
 
@@ -43,12 +44,15 @@ function ProductsTable() {
   }
 
   const editProduct = (updated) => {
-    if (!updated.title?.trim() || Number(updated.price) <= 0) return false
-    setAllProducts((prev) => prev.map(product =>
+    if (!updated.title?.trim() || Number(updated.price) <= 0) {
+      return "عنوان محصول و قیمت بیشتر از صفر را وارد کنید."
+    }
+    const saved = setAllProducts((prev) => prev.map(product =>
       product.id === updated.id
         ? {...updated, price: Number(updated.price), entity: Number(updated.entity)}
         : product
     ))
+    if (saved === false) return { field: "img", message: STORAGE_FULL_MESSAGE }
   }
 
   return (
@@ -83,7 +87,7 @@ function ProductsTable() {
                 <div className="flex items-center gap-2">
                   <RemoveIcon product={product} handler={removeModal}/>
                   <ChangeVisibilityIcon product={product} handler={changeVisibillity}/>
-                  <EditIcon key={`${product.id}-${product.title}-${product.price}`} product={product} handler={editProduct}/>
+                  <EditIcon key={`${product.id}-${product.title}-${product.price}-${product.img?.length ?? 0}`} product={product} handler={editProduct}/>
                 </div>
               </Tablecell>
             </TableRow>

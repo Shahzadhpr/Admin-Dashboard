@@ -47,7 +47,7 @@ const ProductsTableView = ({products, setProduct, paginationProduct, header, onR
                 <div className="flex items-center gap-2">
                   <RemoveIcon product={product} handler={onRemove}/>
                   <ChangeVisibilityIcon product={product} handler={onToggleVisibility}/>
-                  <EditIcon key={`${product.id}-${product.title}-${product.price}`} product={product} handler={onEdit}/>
+                  <EditIcon key={`${product.id}-${product.title}-${product.price}-${product.img?.length ?? 0}`} product={product} handler={onEdit}/>
                 </div>
               </Tablecell>
             </TableRow>

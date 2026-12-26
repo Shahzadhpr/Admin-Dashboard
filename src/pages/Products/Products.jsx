@@ -9,12 +9,16 @@ import Modal from "../../components/common/Modal"
 import AddPruductFildes from "../../features/ProductsTable/components/AddPruductFildes"
 import useLocalStorage from "../../hooks/useLocalStorage"
 import useTitle from "../../hooks/useTitle"
+import {
+  DEFAULT_PRODUCT_IMG,
+  STORAGE_FULL_MESSAGE,
+} from "../../features/ProductsTable/productImage"
 
 const emptyProduct = () => ({
   id: createId(),
   title: "",
   description: "",
-  img: "/images/product-img.png",
+  img: DEFAULT_PRODUCT_IMG,
   isPublished: false,
   price: "",
   entity: "",
@@ -36,6 +40,7 @@ function Products() {
   const [search, setSearch] = useState("")
   const [statusFilter, setStatusFilter] = useState("ALL")
   const [error, setError] = useState("")
+  const [fieldErrors, setFieldErrors] = useState({})
 
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -58,7 +63,7 @@ function Products() {
       return false
     }
     setError("")
-    setAllProduct((prev) => [
+    const saved = setAllProduct((prev) => [
       ...prev,
       {
         ...newProduct,
@@ -67,6 +72,11 @@ function Products() {
         entity: Number(newProduct.entity),
       },
     ])
+    if (saved === false) {
+      setFieldErrors({ img: STORAGE_FULL_MESSAGE })
+      return false
+    }
+    setFieldErrors({})
     setNewProduct(emptyProduct())
   }
 
@@ -81,18 +91,22 @@ function Products() {
     )
 
   const editProduct = (updated) => {
-    if (!isValidProduct(updated)) return false
-    setAllProduct((prev) =>
+    if (!isValidProduct(updated)) {
+      return "عنوان محصول، قیمت بیشتر از صفر و موجودی معتبر را وارد کنید."
+    }
+    const saved = setAllProduct((prev) =>
       prev.map((product) =>
         product.id === updated.id
           ? { ...updated, price: Number(updated.price), entity: Number(updated.entity) }
           : product
       )
     )
+    if (saved === false) return { field: "img", message: STORAGE_FULL_MESSAGE }
   }
 
-  const Buttons = () => {
-    return (
+  // A ready element (not an inline component) so the create-product Modal
+  // stays mounted while the form state changes on every keystroke/upload.
+  const buttons = (
       <>
         <button
           type="button"
@@ -113,12 +127,23 @@ function Products() {
             </button>
           }
         >
-          <AddPruductFildes newProduct={newProduct} onChange={setNewProduct} />
-          {error && <p className="mt-4 text-sm text-red-500">{error}</p>}
+          <AddPruductFildes
+            newProduct={newProduct}
+            onChange={setNewProduct}
+            errors={fieldErrors}
+            onClearError={(field) =>
+              setFieldErrors((prev) => {
+                if (!prev[field]) return prev
+                const next = { ...prev }
+                delete next[field]
+                return next
+              })
+            }
+          />
+          {error && <p role="alert" className="mt-4 text-sm text-red-500">{error}</p>}
         </Modal>
       </>
-    )
-  }
+  )
 
   const tableHeader = {
     title: "لیست محصولات",
@@ -138,7 +163,7 @@ function Products() {
 
   return (
     <div className="container pb-16">
-      <SectionTitle Title="لیست محصولات" Button={Buttons} />
+      <SectionTitle Title="لیست محصولات" Button={buttons} />
 
       <section className="mt-8 w-full">
         {layoutType === "TABEL" ? (
