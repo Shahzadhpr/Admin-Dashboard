@@ -1,3 +1,4 @@
+import { displayId } from "../../utils/id"
 import TableBody from "../../components/common/Table/components/TableBody"
 import Tablecell from "../../components/common/Table/components/Tablecell"
 import TableHead from "../../components/common/Table/components/TableHead"
@@ -30,7 +31,7 @@ const ProductsTableView = ({products, setProduct, paginationProduct, header, onR
         <TableBody>
           {paginationProduct.map((product) => (
             <TableRow key={product.id}>
-              <Tablecell card="hidden">{Number(product.id).toLocaleString("fa-IR")}</Tablecell>
+              <Tablecell card="hidden">{displayId(product.id)}</Tablecell>
               <Tablecell card="title"><span className="font-medium text-zinc-800">{product.title}</span></Tablecell>
               <Tablecell label="تصویر">
                 <SafeImage src={resolveProductImg(product.img)} fallbackSrc={PRODUCT_IMG} alt={product.seo?.imageAlt || `عکس محصول ${product.title}`} width={56} height={40} frameClassName="h-10 w-14 rounded-md border primary-border-color" />

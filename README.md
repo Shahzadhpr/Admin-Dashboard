@@ -166,7 +166,7 @@ Optimizations applied during the final polish pass:
 
 ## 💾 Data & Persistence
 
-**Users and products are real:** they are loaded from and saved to the ReactJs-Cms backend API (`https://react-js-cms.iran.liara.run/api` by default; set `VITE_API_BASE_URL` in `.env` to point elsewhere — see `.env.example`). Create/edit/delete and the publish toggle call the API, undo re-creates the deleted record on the server, and failures show a Persian error state with retry instead of silently falling back to sample data.
+**Users and products are real:** they are loaded from and saved to the ReactJs-Cms backend API (`https://react-js-cms.iran.liara.run/api` by default; set `VITE_API_BASE_URL` in `.env` to point elsewhere — see `.env.example`). Create/edit/delete and the publish toggle call the API, undo re-creates the deleted record on the server. The previous sample catalog/users are merged alongside the real API records (deduplicated by title/email) so the dashboard never looks empty; sample records stay local — editing/deleting them never calls the API — and if the API is unreachable the samples show with a Persian warning and retry.
 
 **Sample data:** to fill the dashboard with realistic Persian sample users/products on the real API, run `npm run seed` (or `node scripts/seed-sample-data.mjs`). It posts 10 sample users and 10 sample products to `VITE_API_BASE_URL` (Liara by default), skips records that already exist, and never deletes anything — safe to re-run.
 

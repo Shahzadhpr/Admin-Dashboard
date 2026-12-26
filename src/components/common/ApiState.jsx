@@ -24,3 +24,21 @@ export function ApiError({ message, onRetry }) {
     </div>
   );
 }
+
+// Non-blocking warning: sample data is showing because the API failed.
+export function ApiWarning({ message, onRetry }) {
+  return (
+    <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
+      <p className="text-sm text-amber-700">
+        ارتباط با سرور برقرار نشد؛ داده‌های نمونه نمایش داده می‌شوند. {message}
+      </p>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="min-h-11 cursor-pointer rounded-md bg-amber-500 px-4 text-sm text-white transition-all duration-150 hover:opacity-90"
+      >
+        تلاش دوباره
+      </button>
+    </div>
+  );
+}

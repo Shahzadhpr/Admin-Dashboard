@@ -1,13 +1,14 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import SectionTitle from "../../components/common/SectionTitle";
 import Modal from "../../components/common/Modal";
 import UsersTable from "../../features/UsersTable/UsersTable";
 import UserFields from "../../features/UsersTable/components/UserFields";
 import useTitle from "../../hooks/useTitle";
-import useApiResource from "../../hooks/useApiResource";
+import useUsers from "../../hooks/useUsers";
 import { usersApi } from "../../services/api";
-import { asList, asRecord, fromUser, toUser } from "../../services/mappers";
-import { ApiError, ApiLoading } from "../../components/common/ApiState";
+import { asRecord, fromUser, toUser } from "../../services/mappers";
+import { isSampleRecord } from "../../services/mergeSamples";
+import { ApiLoading, ApiWarning } from "../../components/common/ApiState";
 import { useToast } from "../../components/common/Toast";
 import SummaryCart from "../../features/Summaries/components/SummaryCart";
 import { HiLocationMarker, HiMail, HiUserGroup, HiUsers } from "react-icons/hi";
@@ -38,12 +39,7 @@ const isValidUser = (user, allUsers) =>
 function Users() {
   useTitle("کاربران");
   const { toast } = useToast();
-  const loadUsers = useCallback(
-    async () => asList(await usersApi.list()).map(toUser),
-    []
-  );
-  const { data: allUsers, setData: setAllUsers, loading, error, reload } =
-    useApiResource(loadUsers);
+  const { data: allUsers, setData: setAllUsers, loading, error, reload } = useUsers();
   const [paginationUsers, setPaginationUsers] = useState([]);
   const [search, setSearch] = useState("");
   const [cityFilter, setCityFilter] = useState("ALL");
@@ -108,6 +104,11 @@ function Users() {
       toast({ title: "اطلاعات کاربر معتبر نیست", description: "همه فیلدها را کامل و درست وارد کنید." });
       return false;
     }
+    if (isSampleRecord(updated)) {
+      setAllUsers((prev) => prev.map((user) => (user.id === updated.id ? { ...updated, fullName: `${updated.firstname} ${updated.lastname}`.trim() } : user)));
+      toast({ title: "تغییرات کاربر نمونه ذخیره شد", description: updated.fullName });
+      return;
+    }
     try {
       const saved = asRecord(await usersApi.update(updated.id, fromUser(updated)));
       setAllUsers((prev) =>
@@ -124,7 +125,7 @@ function Users() {
     const index = allUsers.findIndex((user) => user.id === id);
     const removed = allUsers[index];
     try {
-      await usersApi.remove(id);
+      if (!isSampleRecord(removed)) await usersApi.remove(id);
     } catch (err) {
       toast({ title: "حذف کاربر ناموفق بود", description: err.message });
       return false;
@@ -138,6 +139,11 @@ function Users() {
           label: "واگرد",
           // Undo re-creates the user on the server (it gets a new id).
           onClick: async () => {
+            if (isSampleRecord(removed)) {
+              setAllUsers((prev) => { const next=[...prev]; next.splice(Math.min(index,next.length),0,removed); return next; });
+              toast({ title: "کاربر بازگردانده شد", description: removed.fullName });
+              return;
+            }
             try {
               const created = asRecord(await usersApi.create(fromUser(removed)));
               if (created) {
@@ -188,10 +194,9 @@ function Users() {
       </div>
 
       <section className="mt-6">
+        {error && !loading && <ApiWarning message={error} onRetry={reload} />}
         {loading ? (
           <ApiLoading />
-        ) : error ? (
-          <ApiError message={error} onRetry={reload} />
         ) : (
           <UsersTable
             users={filteredUsers}

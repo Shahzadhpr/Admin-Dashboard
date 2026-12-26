@@ -10,7 +10,8 @@ import useLocalStorage from "../../hooks/useLocalStorage"
 import useProducts from "../../hooks/useProducts"
 import { productsApi } from "../../services/api"
 import { asRecord, fromProduct, toProduct } from "../../services/mappers"
-import { ApiError, ApiLoading } from "../../components/common/ApiState"
+import { ApiLoading, ApiWarning } from "../../components/common/ApiState"
+import { isSampleRecord } from "../../services/mergeSamples"
 import useTitle from "../../hooks/useTitle"
 import { useToast } from "../../components/common/Toast"
 import { emptyStateProps } from "../../components/common/EmptyState"
@@ -109,7 +110,7 @@ function Products() {
     const index = allProduct.findIndex((product) => product.id === id)
     const removed = allProduct[index]
     try {
-      await productsApi.remove(id)
+      if (!isSampleRecord(removed)) await productsApi.remove(id)
     } catch (err) {
       toast({ title: "حذف محصول ناموفق بود", description: err.message })
       return false
@@ -124,6 +125,11 @@ function Products() {
           // Undo re-creates the product on the server (new id) and
           // re-attaches its client-side image/SEO extras.
           onClick: async () => {
+            if (isSampleRecord(removed)) {
+              setAllProduct((prev) => { const next=[...prev]; next.splice(Math.min(index,next.length),0,removed); return next })
+              toast({ title: "محصول بازگردانده شد", description: removed.title })
+              return
+            }
             try {
               const created = asRecord(await productsApi.create(fromProduct(removed)))
               if (created) {
@@ -152,7 +158,7 @@ function Products() {
     if (!product) return
     const updated = { ...product, isPublished: !product.isPublished }
     try {
-      await productsApi.update(id, fromProduct(updated))
+      if (!isSampleRecord(product)) await productsApi.update(id, fromProduct(updated))
     } catch (err) {
       toast({ title: "تغییر وضعیت ناموفق بود", description: err.message })
       return
@@ -173,6 +179,11 @@ function Products() {
     const seoError = validateProductSeo(updated, allProduct)
     if (seoError) return seoError
     const productToSave = normalizeProductSeo(updated, allProduct)
+    if (isSampleRecord(updated)) {
+      setAllProduct((prev) => prev.map((p) => (p.id === updated.id ? productToSave : p)))
+      toast({ title: "تغییرات محصول نمونه ذخیره شد", description: productToSave.title })
+      return
+    }
     try {
       const saved = asRecord(
         await productsApi.update(updated.id, fromProduct(productToSave))
@@ -256,10 +267,9 @@ function Products() {
       <SectionTitle Title="لیست محصولات" Button={buttons} />
 
       <section className="mt-8 w-full">
+        {loadError && !loading && <ApiWarning message={loadError} onRetry={reload} />}
         {loading ? (
           <ApiLoading />
-        ) : loadError ? (
-          <ApiError message={loadError} onRetry={reload} />
         ) : layoutType === "TABLE" ? (
           <ProductsTableView
             products={filteredProducts}

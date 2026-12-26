@@ -1,3 +1,4 @@
+import { displayId } from "../../utils/id"
 import { useState } from "react";
 import { BiEdit } from "react-icons/bi";
 import { HiOutlineTrash } from "react-icons/hi";
@@ -68,7 +69,7 @@ const UsersTable = ({ users, paginationUsers, setPaginationUsers, header, onEdit
       <TableBody>
         {paginationUsers.map((user) => (
           <TableRow key={user.id}>
-            <Tablecell card="hidden">{Number(user.id).toLocaleString("fa-IR")}</Tablecell>
+            <Tablecell card="hidden">{displayId(user.id)}</Tablecell>
             <Tablecell card="title">
               <div className="flex items-center gap-2.5 min-w-0">
                 <SafeImage src={user.profile} fallbackSrc={AVATAR_URL} alt={`عکس پروفایل ${user.fullName}`} width={36} height={36} frameClassName="size-9 rounded-full" />

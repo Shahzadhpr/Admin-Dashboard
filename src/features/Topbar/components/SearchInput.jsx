@@ -1,11 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "react-router"
 import { MdKeyboardCommandKey } from "react-icons/md"
 import useLocalStorage from "../../../hooks/useLocalStorage"
-import useApiResource from "../../../hooks/useApiResource"
+import useUsers from "../../../hooks/useUsers"
 import useProducts from "../../../hooks/useProducts"
-import { usersApi } from "../../../services/api"
-import { asList, toUser } from "../../../services/mappers"
 import ticketsData from "../../../data/tickets"
 import commentsData from "../../../data/comments"
 import EmptyState from "../../../components/common/EmptyState"
@@ -15,8 +13,7 @@ function SearchInput() {
   const [isOpen, setIsOpen] = useState(false)
   const inputRef = useRef(null)
   const { data: allProducts } = useProducts()
-  const loadUsers = useCallback(async () => asList(await usersApi.list()).map(toUser), [])
-  const { data: allUsers } = useApiResource(loadUsers)
+  const { data: allUsers } = useUsers()
   const [allTickets] = useLocalStorage("dashboard-tickets-v1", ticketsData)
   const [allComments] = useLocalStorage("dashboard-comments-v1", commentsData)
 

@@ -1,3 +1,4 @@
+import { displayId } from "../../utils/id"
 import Table from "../../components/common/Table/Table"
 import TableHead from "../../components/common/Table/components/TableHead"
 import TableHeadCell from "../../components/common/Table/components/TableHeadCell"
@@ -15,7 +16,8 @@ import { useState } from "react"
 import useProducts from "../../hooks/useProducts"
 import { productsApi } from "../../services/api"
 import { asRecord, fromProduct, toProduct } from "../../services/mappers"
-import { ApiError, ApiLoading } from "../../components/common/ApiState"
+import { ApiLoading, ApiWarning } from "../../components/common/ApiState"
+import { isSampleRecord } from "../../services/mergeSamples"
 import { useToast } from "../../components/common/Toast"
 import { STORAGE_FULL_MESSAGE } from "./productImage"
 import { normalizeProductSeo, validateProductSeo } from "./productSeo"
@@ -39,8 +41,9 @@ function ProductsTable() {
   };
 
   const removeModal = async (id) => {
+    const product = allProducts.find((item) => item.id === id)
     try {
-      await productsApi.remove(id)
+      if (!isSampleRecord(product)) await productsApi.remove(id)
       setAllProducts((prev) => prev.filter(product => product.id !== id))
       toast({ title: "محصول حذف شد" })
     } catch (err) {
@@ -54,7 +57,7 @@ function ProductsTable() {
     if (!product) return
     const updated = { ...product, isPublished: !product.isPublished }
     try {
-      await productsApi.update(id, fromProduct(updated))
+      if (!isSampleRecord(product)) await productsApi.update(id, fromProduct(updated))
       setAllProducts((prev) => prev.map(item => item.id === id ? updated : item))
     } catch (err) {
       toast({ title: "تغییر وضعیت ناموفق بود", description: err.message })
@@ -68,6 +71,11 @@ function ProductsTable() {
     const seoError = validateProductSeo(updated, allProducts)
     if (seoError) return seoError
     const productToSave = normalizeProductSeo(updated, allProducts)
+    if (isSampleRecord(updated)) {
+      setAllProducts((prev) => prev.map((p) => (p.id === updated.id ? productToSave : p)))
+      toast({ title: "تغییرات محصول نمونه ذخیره شد", description: productToSave.title })
+      return
+    }
     try {
       const savedRecord = asRecord(
         await productsApi.update(updated.id, fromProduct(productToSave))
@@ -87,10 +95,10 @@ function ProductsTable() {
   }
 
   if (loading) return <div className="mb-6"><ApiLoading rows={4} /></div>
-  if (error) return <div className="mb-6"><ApiError message={error} onRetry={reload} /></div>
 
   return (
     <div className="mb-6">
+      {error && <ApiWarning message={error} onRetry={reload} />}
       <Table 
       header={{ title: "لیست محصولات", Buttons: Button }} 
       pagination={{item: allProducts, setItem: setLastproduct, itemPerPages: 6}}>
@@ -104,7 +112,7 @@ function ProductsTable() {
         <TableBody>
           {lastproduct.map((product) => (
             <TableRow key={product.id}>
-              <Tablecell card="hidden">{Number(product.id).toLocaleString('fa-IR')}</Tablecell>
+              <Tablecell card="hidden">{displayId(product.id)}</Tablecell>
               <Tablecell card="title">{product.title}</Tablecell>
 
               <Tablecell label="وضعیت نمایش">
