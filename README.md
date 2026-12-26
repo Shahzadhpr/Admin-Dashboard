@@ -1,165 +1,97 @@
-# 📊 Admin Dashboard
+# 📊 Admin Dashboard — پنل سبز
 
-A modern and responsive **Admin Dashboard** built with **React.js**, **Tailwind CSS**, and **React Router**.
+A modern, fully responsive **Persian (RTL) Admin Dashboard** built with **React 19**, **Tailwind CSS 4**, **React Router**, and **Vite**.
 
-This project is designed as a practical admin panel for managing products, users, tickets, comments, and dashboard statistics. The project focuses on component-based architecture, reusable UI components, responsive layouts, and clean React development practices.
-
-> 🚧 **This project is currently under development.**
+The dashboard is a complete front-end admin panel for managing products, users, support tickets, and comments — with live statistics, charts, global search, notifications, and data that persists in the browser via `localStorage`. It is built as a portfolio project focused on component-based architecture, reusable UI components, and clean React development practices.
 
 &nbsp;
 
 ## ✨ Features
 
-* 📊 Dashboard overview
-* 📦 Product management
-* 👥 User management
-* 🎫 Ticket management
-* 💬 Comment management
-* 📈 Dashboard charts and statistics
-* 🔍 Search functionality
-* 🔎 Product filtering
-* 📄 Pagination
-* 🗂️ Product table and grid views
-* ➕ Add new products
-* ✏️ Edit products
-* 🗑️ Remove products
-* 👁️ Change product visibility
-* 🪟 Reusable modal components
-* 📱 Responsive layout
-* 🧩 Reusable and modular components
-* 🎨 Custom Persian font integration
-* ❌ Custom 404 / Not Found page
+### 🏠 Dashboard (Home)
+* Live summary cards (products, users, tickets, admins) computed from real data
+* Bar chart of dashboard statistics with **Recharts**
+* Latest products table with working edit / visibility / delete actions
+* Latest products and latest users quick overview
+
+### 📦 Products
+* Table and grid views (layout choice is remembered)
+* Create, edit, delete, and publish/unpublish products
+* Search by title and filter by publish status
+* Pagination, form validation, stock and price management
+
+### 👥 Users
+* User statistics (total, admins, support, active users)
+* Create, edit, and delete users with validation
+* Search by name, email, or phone; filter by role (admin / support / user)
+* Active/inactive status and registration date
+
+### 🎫 Tickets
+* Ticket statistics by status (open / answered / closed)
+* Create and delete tickets; search and filter by status
+* Ticket details page (`/TicketsDetails/:id`) with a conversation thread
+* Reply as support, close/reopen tickets, change status and priority
+
+### 💬 Comments
+* Comment moderation: approve, reject, view details, and delete
+* Search by comment text, product, or user; filter by status
+* Star ratings and moderation statistics
+
+### 🧭 Shared UI
+* Fully responsive layout with a mobile drawer sidebar
+* Global search across products, users, tickets, and comments (`Ctrl/⌘ + K`)
+* Notification center for open tickets and pending comments
+* Reusable modal, table, pagination, search, and filter components
+* Custom 404 page, Persian IRANSansX typography, RTL layout
+* Route-level code splitting for faster loading
+* Changes persist locally with `localStorage` (no backend required)
 
 &nbsp;
 
 ## 🛠️ Technologies
 
-### Frontend
-
-* **React 19**
-* **JavaScript (ES6+)**
-* **Tailwind CSS 4**
-* **React Router**
+* **React 19** + **JavaScript (ES6+)**
+* **Tailwind CSS 4** (`@tailwindcss/vite`)
+* **React Router 8**
+* **Recharts** for data visualization
 * **React Icons**
-* **Recharts**
-* **Vite**
+* **Vite 8** for development and production builds
+* **oxlint** for linting
 
 &nbsp;
 
-## 📄 Pages
+## 📄 Pages & Routes
 
-The dashboard currently includes the following pages:
-
-| Page              | Description                                            |
-| ----------------- | ------------------------------------------------------ |
-| 🏠 Dashboard      | Overview of important statistics and recent activities |
-| 📦 Products       | Product management and product listing                 |
-| 👥 Users          | User management                                        |
-| 🎫 Tickets        | Support ticket management                              |
-| 🎫 Ticket Details | Detailed ticket information                            |
-| 💬 Comments       | Comment management                                     |
-| ❌ Not Found       | Custom 404 page                                        |
+| Route | Page | Description |
+| --- | --- | --- |
+| `/` | 🏠 Dashboard | Statistics, chart, latest products and users |
+| `/Products` | 📦 Products | Product management (table/grid) |
+| `/Users` | 👥 Users | User management |
+| `/Tickets` | 🎫 Tickets | Support ticket list |
+| `/TicketsDetails/:id` | 🎫 Ticket Details | Conversation thread and ticket actions |
+| `/Comments` | 💬 Comments | Comment moderation |
+| `*` | ❌ Not Found | Custom 404 page |
 
 &nbsp;
 
-## 📦 Product Management
-
-The Products section provides several management features:
-
-### Product Views
-
-Products can be displayed in two different layouts:
-
-* 📋 Table View
-* 🗂️ Grid View
-
-### Product Actions
-
-Each product can be managed through:
-
-* ➕ Creating a new product
-* ✏️ Editing a product
-* 🗑️ Removing a product
-* 👁️ Changing product visibility
-
-### Additional Features
-
-* Product search
-* Product filtering
-* Pagination
-* Product status badges
-* Product information management
-
-&nbsp;
-
-## 🧩 Reusable Components
-
-The project uses reusable components to keep the UI consistent and maintainable.
-
-Some of the main reusable components include:
-
-* `Modal`
-* `ModalFooter`
-* `Pagination`
-* `SectionTitle`
-* `Table`
-* `TableHeader`
-* `TableHead`
-* `TableBody`
-* `TableRow`
-* `TableCell`
-* `Search`
-* `Filter`
-
-This approach makes it easier to reuse the same UI patterns throughout the dashboard.
-
-&nbsp;
-
-## 📊 Charts
-
-The dashboard uses **Recharts** for data visualization.
-
-Charts are used to provide a visual representation of dashboard information and statistics.
-
-&nbsp;
-
-## 🧭 Routing
-
-Page navigation is implemented using **React Router**.
-
-Current routes include:
+## 🧩 Project Structure
 
 ```text
-/
-├── /Products
-├── /Users
-├── /Tickets
-├── /Comments
-├── /TicketsDetails
-└── *
+src/
+├── components/
+│   ├── Layout/          # Dashboard layout (sidebar + topbar + outlet)
+│   └── common/          # Modal, Pagination, SectionTitle, Table, ...
+├── data/                # Sample data: products, users, tickets, comments, menu
+├── features/            # Sidebar, Topbar, Summaries, charts, tables per section
+├── hooks/               # useLocalStorage, useTitle, useToggle
+├── pages/               # Home, Products, Users, Tickets, TicketsDetails, Comments, NotFound
+├── utils/               # Summary generator, id helper
+├── App.jsx
+├── main.jsx
+└── routes.jsx           # Lazy-loaded routes
 ```
 
-The dashboard uses a shared `DashboardLayout` for the main application structure.
-
-&nbsp;
-
-## 🎨 UI & Styling
-
-The project uses **Tailwind CSS 4** for styling.
-
-The interface is designed with:
-
-* Responsive layouts
-* Reusable utility classes
-* Consistent spacing
-* Status badges
-* Cards
-* Tables
-* Modals
-* Responsive navigation
-* Persian typography
-
-The project also includes **IRANSansX** font files for Persian UI text.
+> Note: `src/features/T-Rex-Runner-Game-main/` is a vendored mini-game kept in the repository; it is not part of the dashboard bundle.
 
 &nbsp;
 
@@ -168,13 +100,13 @@ The project also includes **IRANSansX** font files for Persian UI text.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Shahzadhpr/Dashboard-Admin.git
+git clone https://github.com/Shahzadhpr/Admin-Dashboard.git
 ```
 
 ### 2. Navigate to the project
 
 ```bash
-cd Dashboard-Admin
+cd Admin-Dashboard
 ```
 
 ### 3. Install dependencies
@@ -193,72 +125,52 @@ Then open the local development URL provided by Vite in your browser.
 
 &nbsp;
 
-## 🏗️ Build for Production
-
-To create a production build:
+## 🏗️ Build, Preview & Lint
 
 ```bash
-npm run build
+npm run build     # production build
+npm run preview   # preview the production build locally
+npm run lint      # lint the source with oxlint
 ```
 
-To preview the production build locally:
+&nbsp;
 
-```bash
-npm run preview
-```
+## 💾 Data & Persistence
+
+The dashboard ships with realistic Persian sample data. Every create, edit, delete, reply, and moderation action is saved to `localStorage`, so your changes survive page reloads. Clearing the browser storage restores the original sample data.
 
 &nbsp;
 
 ## 🧠 What I Practiced
 
-This project was built as a practical React project to strengthen my understanding of:
-
-* React component architecture
-* Reusable components
-* React state management
-* Props
-* Conditional rendering
-* Form handling
-* React Router
-* Pagination logic
-* Search and filtering
-* Modal management
-* Dynamic UI states
-* Responsive design
-* Tailwind CSS
+* React component architecture and reusable components
+* State management with hooks and `localStorage` persistence
+* React Router with nested layouts, route params, and lazy loading
+* Search, filtering, and pagination logic
+* Modal management and form validation
+* Responsive design for mobile, tablet, and desktop
+* Tailwind CSS 4 utility-first styling and RTL design
 * Data visualization with Recharts
-* Clean project structure
-* Git & GitHub workflow
+* Git & GitHub workflow with section-by-section commits
 
 &nbsp;
 
 ## 🔮 Future Improvements
 
-Planned improvements for future versions:
-
 * [ ] Connect the dashboard to a real backend API
 * [ ] Authentication and authorization
-* [ ] Persistent product management
-* [ ] Real user management
-* [ ] Real ticket system
-* [ ] Server-side pagination
-* [ ] Advanced filtering
 * [ ] Dark mode
-* [ ] Form validation
-* [ ] Loading and error states
 * [ ] Toast notifications
-* [ ] API integration
-* [ ] Better accessibility
+* [ ] Server-side pagination and advanced filtering
+* [ ] Automated tests
 
 &nbsp;
 
 ## 📸 Screenshots
 
-<img width="1920" height="2703" alt="screencapture-localhost-5173-2026-09-02-15_50_01" src="https://github.com/user-attachments/assets/8efdb0ca-505c-463c-8b0a-5b5e4c8ffd5e" />
-
+<img width="1920" height="2703" alt="Admin Dashboard screenshot" src="https://github.com/user-attachments/assets/8efdb0ca-505c-463c-8b0a-5b5e4c8ffd5e" />
 
 &nbsp;
-
 
 ## 👨‍💻 Author
 
@@ -266,11 +178,10 @@ Planned improvements for future versions:
 
 Frontend Developer | JavaScript & React Developer
 
-
 ### 📬 Contact
 
 <div align="left">
-  <a href="https://www.linkedin.com/in/hassanpourshahzad" target="_blank" style="display: inline-block; margin-right: 10px; vertical-align: middle;">
+  <a href="https://www.linkedin.com/in/shahzadhassanpour" target="_blank" style="display: inline-block; margin-right: 10px; vertical-align: middle;">
     <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" height="35" width="35" alt="LinkedIn"/>
   </a>
   <a href="https://t.me/Shahzad_hpr" target="_blank" style="display: inline-block; margin-right: 10px; vertical-align: middle;">
