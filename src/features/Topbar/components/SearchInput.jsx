@@ -44,7 +44,7 @@ function SearchInput() {
   }, [query, allProducts, allUsers, allTickets, allComments])
 
   return (
-    <div className="relative h-10 border rounded-lg primary-border-color w-full max-w-72 flex items-center duration-150 focus-within:ring-4 focus-within:ring-emerald-500/10 focus-within:border-emerald-500/40 text-sm bg-white">
+    <div className="relative h-10 border rounded-lg primary-border-color w-full min-w-0 max-w-72 flex items-center duration-150 focus-within:ring-4 focus-within:ring-emerald-500/10 focus-within:border-emerald-500/40 text-sm bg-white">
       <input
         ref={inputRef}
         type="search"
@@ -57,13 +57,13 @@ function SearchInput() {
         aria-label="جستجو در داشبورد"
       />
 
-      <div className="absolute left-3 hidden sm:flex-center gap-1 *:size-5 text-sm *:rounded-sm select-none *:bg-[#ECEFF3] *:flex-center text-[#818898] pointer-events-none">
+      <div className="absolute end-3 hidden sm:flex-center gap-1 *:size-5 text-sm *:rounded-sm select-none *:bg-[#ECEFF3] *:flex-center text-[#818898] pointer-events-none">
         <span><MdKeyboardCommandKey /></span>
         <span><kbd>K</kbd></span>
       </div>
 
       {isOpen && query.trim().length >= 2 && (
-        <div className="absolute top-12 right-0 w-[min(360px,85vw)] bg-white border primary-border-color rounded-xl shadow-2xl overflow-hidden z-30">
+        <div className="absolute top-12 start-0 w-[min(360px,85vw)] bg-white border primary-border-color rounded-xl shadow-2xl overflow-hidden z-30">
           {results.length ? results.map((result) => (
             <Link
               key={result.id}

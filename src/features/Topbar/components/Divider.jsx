@@ -1,6 +1,6 @@
 function Divider() {
   return (
-    <div className="w-px h-6 border-l primary-border-color" />
+    <div className="w-px h-6 shrink-0 border-e primary-border-color" />
   )
 }
 

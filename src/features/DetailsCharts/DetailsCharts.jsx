@@ -3,10 +3,15 @@ import { generateSummaries } from "../../utils/home";
 
 function DetailsCharts({ counts }) {
 
-    const data = generateSummaries(counts);
+    // Short axis labels so all four fit on mobile without truncation;
+    // the full title still shows in the tooltip and summary cards.
+    const data = generateSummaries(counts).map((item) => ({
+      ...item,
+      shortTitle: item.title.replace(/^تعداد /, ""),
+    }));
 
     return (
-      <div className="bg-white rounded-xl border-2 primary-border-color py-6 px-4 sm:pr-10 my-6 shadow-sm">
+      <div className="bg-white rounded-xl border-2 primary-border-color py-6 px-4 sm:ps-10 my-6 shadow-sm">
       <p className="font-IRANSansX text-zinc-900 font-bold text-lg">
         آمار کلی داشبورد
       </p>
@@ -15,9 +20,8 @@ function DetailsCharts({ counts }) {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
-            width={80}
-            height={40}
             barCategoryGap="20%"
+            margin={{ top: 8, right: 12, bottom: 0, left: 0 }}
           >
             <Bar
               dataKey="value"
@@ -25,8 +29,8 @@ function DetailsCharts({ counts }) {
               radius={[10, 10, 0, 0]}
             />
 
-            <XAxis dataKey="title" />
-            <YAxis tickMargin={10}/>
+            <XAxis dataKey="shortTitle" interval={0} tickMargin={8} tick={{ fontSize: 12 }} />
+            <YAxis width={40} tickMargin={6} tick={{ fontSize: 12 }} tickFormatter={(value) => Number(value).toLocaleString("fa-IR")} />
 
             <Tooltip
               content={({ active, payload }) => {

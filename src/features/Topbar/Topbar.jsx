@@ -6,7 +6,7 @@ import Profile from "../Topbar/components/Profile"
 
 function Topbar({ onOpenSidebar }) {
   return (
-    <header className="sticky top-0 w-full z-20 min-h-20 bg-white/95 backdrop-blur border-b-2 primary-border-color flex justify-between items-center gap-3 px-3 sm:px-6 py-3">
+    <header className="sticky top-0 w-full z-20 min-h-20 bg-white/95 backdrop-blur border-b-2 primary-border-color flex justify-between items-center gap-3 ps-3 pe-3 sm:ps-6 sm:pe-6 py-3">
       <div className="flex items-center gap-2 min-w-0 flex-1">
         <button
           type="button"
