@@ -6,7 +6,7 @@ import ProductsTableView from "../../features/ProductsTableView/ProductsTableVie
 import ProductsGridView from "../../features/ProductsGridView/ProductsGridView"
 import { products } from "../../data/products"
 import Modal from "../../components/common/Modal"
-import AddPruductFildes from "../../features/ProductsTable/components/AddPruductFildes"
+import AddProductFields from "../../features/ProductsTable/components/AddProductFields"
 import useLocalStorage from "../../hooks/useLocalStorage"
 import useTitle from "../../hooks/useTitle"
 import {
@@ -39,7 +39,9 @@ const isValidProduct = (product) =>
 function Products() {
   useTitle("محصولات")
 
-  const [layoutType, setLayoutType] = useLocalStorage("Layout", "TABEL") // GRID
+  const [storedLayoutType, setLayoutType] = useLocalStorage("Layout", "TABLE") // GRID
+  // Layouts saved under the old misspelled value still mean table view.
+  const layoutType = storedLayoutType === "GRID" ? "GRID" : "TABLE"
   const [allProduct, setAllProduct] = useLocalStorage("dashboard-products-v1", products)
   const [paginationProduct, setPaginationProduct] = useState([])
   const [newProduct, setNewProduct] = useState(emptyProduct)
@@ -59,11 +61,11 @@ function Products() {
     })
   }, [allProduct, search, statusFilter])
 
-  const toggelLayout = () => {
-    setLayoutType(layoutType === "TABEL" ? "GRID" : "TABEL")
+  const toggleLayout = () => {
+    setLayoutType(layoutType === "TABLE" ? "GRID" : "TABLE")
   }
 
-  const creatNewProdut = () => {
+  const createNewProduct = () => {
     if (!isValidProduct(newProduct)) {
       setError("عنوان محصول، قیمت بیشتر از صفر و موجودی معتبر را وارد کنید.")
       return false
@@ -127,23 +129,23 @@ function Products() {
         <button
           type="button"
           aria-label="تغییر نوع نمایش"
-          onClick={toggelLayout}
+          onClick={toggleLayout}
           className="text-xl size-9 flex-center bg-[#ECEFF3] text-[#818898] *:stroke-1 rounded-md hover:bg-[#e1e4e7] active:bg-[#ECEFF3] duration-150 transition-all primary-border-color border cursor-pointer shadow"
         >
-          {layoutType === "TABEL" ? <CiGrid41 /> : <CiViewTable />}
+          {layoutType === "TABLE" ? <CiGrid41 /> : <CiViewTable />}
         </button>
 
         <Modal
           title="ایجاد محصول جدید"
           submitLabel="ایجاد محصول"
-          onSubmit={creatNewProdut}
+          onSubmit={createNewProduct}
           Trigger={
             <button type="button" className="text-white primary-bg px-4 py-2 text-sm cursor-pointer hover:opacity-90 rounded-md">
               ایجاد محصول
             </button>
           }
         >
-          <AddPruductFildes
+          <AddProductFields
             newProduct={newProduct}
             onChange={setNewProduct}
             errors={fieldErrors}
@@ -182,7 +184,7 @@ function Products() {
       <SectionTitle Title="لیست محصولات" Button={buttons} />
 
       <section className="mt-8 w-full">
-        {layoutType === "TABEL" ? (
+        {layoutType === "TABLE" ? (
           <ProductsTableView
             products={filteredProducts}
             paginationProduct={paginationProduct}

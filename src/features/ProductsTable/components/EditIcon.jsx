@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { BiEdit } from "react-icons/bi"
 import Modal from "../../../components/common/Modal"
-import AddPruductFildes from "./AddPruductFildes"
+import AddProductFields from "./AddProductFields"
 
 // The edit handler may return:
 // - true/undefined: saved, close the modal
@@ -56,7 +56,7 @@ const EditIcon = ({product, handler}) => {
       Trigger={<Trigger/>}
       onSubmit={submitHandler}
     >
-      <AddPruductFildes
+      <AddProductFields
         newProduct={draft}
         onChange={setDraft}
         errors={fieldErrors}
