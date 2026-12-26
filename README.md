@@ -2,35 +2,35 @@
 
 A modern, fully responsive **Persian (RTL) Admin Dashboard** built with **React 19**, **Tailwind CSS 4**, **React Router**, and **Vite**.
 
-The dashboard is a complete front-end admin panel for managing products, users, support tickets, and comments — with live statistics, charts, global search, notifications, toast feedback with undo, and data that persists in the browser via `localStorage`. It is built as a portfolio project focused on component-based architecture, reusable UI components, and clean React development practices.
+The dashboard is a complete front-end admin panel for managing products, users, support tickets, and comments — with live statistics, charts, global search, notifications, and toast feedback with undo. **Users and products are connected to a real backend API**; tickets and comments still use local sample data. It is built as a portfolio project focused on component-based architecture, reusable UI components, and clean React development practices.
 
 > **Live demo:** https://admin-dashboard.haayat.shop
 >
-> **Demo status:** this is a front-end demo. It ships with Persian sample data stored in the browser's `localStorage` — there is **no backend and no authentication yet**. The UI is labelled «نسخه دمو» (demo version) in the sidebar. Connecting a real backend API with authentication/authorization is the next step for real-world use.
+> **API status:** users and products use the real **ReactJs-Cms API** (`https://react-js-cms.iran.liara.run/api`, overridable via `VITE_API_BASE_URL` — see `.env.example`). The API has no authentication and no tickets/comments endpoints, so those sections still use local sample data in `localStorage`, and the UI keeps its «نسخه دمو» (demo version) label. Authentication/authorization and tickets/comments endpoints are the next step for real-world use.
 
 &nbsp;
 
 ## ✨ Features
 
 ### 🏠 Dashboard (Home)
-* Live summary cards (products, users, tickets, admins) computed from real data
+* Live summary cards (products, users, tickets, user cities) — product/user counts come from the real API
 * Bar chart of dashboard statistics with **Recharts**, lazy-loaded so it does not block the initial page load
 * Latest products table with working edit / visibility / delete actions
 * Latest products and latest users quick overview
 
 ### 📦 Products
 * Table and grid views (layout choice is remembered)
-* Create, edit, delete, and publish/unpublish products
-* **Product image upload** with in-browser validation and compression (JPG/PNG/WebP/GIF, max 5 MB before compression; compressed to WebP and stored locally)
+* Create, edit, delete, and publish/unpublish products — **backed by the real API** (`GET/POST/PUT/DELETE /products`)
+* **Product image upload** with in-browser validation and compression (JPG/PNG/WebP/GIF, max 5 MB before compression; compressed to WebP). The API has no image/SEO fields, so image and SEO are kept client-side in `localStorage`, keyed by the server product id
 * **SEO section** in the product form: slug (with smart defaults and uniqueness validation), SEO title, meta description, image alt text, and keyword
 * Search by title and filter by publish status
 * Pagination, form validation, stock and price management
 
 ### 👥 Users
-* User statistics (total, admins, support, active users)
-* Create, edit, and delete users with validation
-* Search by name, email, or phone; filter by role (admin / support / user)
-* Active/inactive status and registration date
+* User statistics (total, distinct cities, average age, users with email) from real API data
+* Create, edit, and delete users with validation — **backed by the real API** (`GET/POST/PUT/DELETE /users`: firstname, lastname, username, email, age, city)
+* Search by name, username, email, or city; filter by city
+* Loading skeleton and Persian error state with retry when the API is unreachable (no silent fake-data fallback)
 
 ### 🎫 Tickets
 * Ticket statistics by status (open / answered / closed)
@@ -54,7 +54,7 @@ The dashboard is a complete front-end admin panel for managing products, users, 
 * Reusable modal, table, pagination, search, and filter components
 * Custom 404 page, Persian IRANSansX typography, RTL layout, «نسخه دمو» demo label in the sidebar
 * Route-level code splitting for faster loading
-* Changes persist locally with `localStorage` (no backend required)
+* Users/products persist on the server via the API; tickets/comments and product image/SEO persist locally with `localStorage`
 
 &nbsp;
 
@@ -94,11 +94,12 @@ src/
 │   ├── Layout/          # Dashboard layout (sidebar + topbar + outlet)
 │   └── common/          # Modal, Pagination, SectionTitle, Table, Toast,
 │                        # EmptyState, PageSkeleton, SafeImage, ...
-├── data/                # Sample data: products, users, tickets, comments, menu
+├── data/                # Table headers, sample tickets/comments, menu
 ├── features/            # Sidebar, Topbar, Summaries, charts, tables per section
 │   └── ProductsTable/   # AddProductFields, productImage, productSeo,
 │                        # productLogic (+ unit tests)
-├── hooks/               # useLocalStorage, useTitle, useToggle
+├── hooks/               # useApiResource, useProducts, useLocalStorage, useTitle, useToggle
+├── services/            # API client (env base URL) + field mappers (+ unit tests)
 ├── pages/               # Home, Products, Users, Tickets, TicketsDetails, Comments, NotFound
 ├── utils/               # Summary generator, id helper, chunk recovery
 ├── App.jsx
@@ -144,10 +145,10 @@ Then open the local development URL provided by Vite in your browser.
 npm run build     # production build
 npm run preview   # preview the production build locally
 npm run lint      # lint the source with oxlint
-npm test          # run the 16 unit tests (Node.js built-in test runner)
+npm test          # run the 19 unit tests (Node.js built-in test runner)
 ```
 
-The unit tests cover the pure product logic (pricing/visibility rules, image validation, and SEO slug/defaults/validation helpers).
+The unit tests cover the pure product logic (pricing/visibility rules, image validation, SEO slug/defaults/validation helpers) and the API field mappers.
 
 &nbsp;
 
@@ -165,9 +166,9 @@ Optimizations applied during the final polish pass:
 
 ## 💾 Data & Persistence
 
-The dashboard ships with realistic Persian sample data. Every create, edit, delete, reply, and moderation action is saved to `localStorage`, so your changes survive page reloads. Clearing the browser storage restores the original sample data.
+**Users and products are real:** they are loaded from and saved to the ReactJs-Cms backend API (`https://react-js-cms.iran.liara.run/api` by default; set `VITE_API_BASE_URL` in `.env` to point elsewhere — see `.env.example`). Create/edit/delete and the publish toggle call the API, undo re-creates the deleted record on the server, and failures show a Persian error state with retry instead of silently falling back to sample data.
 
-There is no backend and no authentication yet — anyone opening the demo sees the same sample data in their own browser. A real backend API plus authentication/authorization is the next step for production use.
+**Still local:** the API exposes no tickets, comments, dashboard-stats, or auth endpoints, so tickets/comments use Persian sample data in `localStorage`, and product image/SEO (no API fields) are stored client-side keyed by product id. There is no authentication yet — anyone with the link sees the panel. Auth plus tickets/comments endpoints are the next step for production use.
 
 &nbsp;
 
@@ -192,7 +193,8 @@ There is no backend and no authentication yet — anyone opening the demo sees t
 
 ## 🔮 Future Improvements
 
-* [ ] Connect the dashboard to a real backend API
+* [x] Connect users and products to a real backend API
+* [ ] Tickets/comments API endpoints
 * [ ] Authentication and authorization
 * [ ] Dark mode
 * [ ] Server-side pagination and advanced filtering
