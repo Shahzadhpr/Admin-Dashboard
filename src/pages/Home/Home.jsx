@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router";
 import SectionTitle from "../../components/common/SectionTitle";
 import Summaries from "../../features/Summaries/Summaries";
-import DetailsCharts from "../../features/DetailsCharts/DetailsCharts";
+import LazyDetailsCharts from "../../features/DetailsCharts/LazyDetailsCharts";
 import ProductsTable from "../../features/ProductsTable/ProductsTable";
 import QuickOverview from "../../features/QuickOverview/QuickOverview";
 import useLocalStorage from "../../hooks/useLocalStorage";
@@ -38,7 +38,7 @@ function Home() {
     <div className="container pb-4">
       <SectionTitle Title="داشبورد" Button={CTAbutton} />
       <Summaries counts={counts} />
-      <DetailsCharts counts={counts} />
+      <LazyDetailsCharts counts={counts} />
       <ProductsTable />
       <QuickOverview />
     </div>
