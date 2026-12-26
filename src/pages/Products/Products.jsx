@@ -4,10 +4,13 @@ import SectionTitle from "../../components/common/SectionTitle"
 import { useMemo, useState } from "react"
 import ProductsTableView from "../../features/ProductsTableView/ProductsTableView"
 import ProductsGridView from "../../features/ProductsGridView/ProductsGridView"
-import { products } from "../../data/products"
 import Modal from "../../components/common/Modal"
 import AddProductFields from "../../features/ProductsTable/components/AddProductFields"
 import useLocalStorage from "../../hooks/useLocalStorage"
+import useProducts from "../../hooks/useProducts"
+import { productsApi } from "../../services/api"
+import { asRecord, fromProduct, toProduct } from "../../services/mappers"
+import { ApiError, ApiLoading } from "../../components/common/ApiState"
 import useTitle from "../../hooks/useTitle"
 import { useToast } from "../../components/common/Toast"
 import { emptyStateProps } from "../../components/common/EmptyState"
@@ -43,7 +46,15 @@ function Products() {
   const [storedLayoutType, setLayoutType] = useLocalStorage("Layout", "TABLE") // GRID
   // Layouts saved under the old misspelled value still mean table view.
   const layoutType = storedLayoutType === "GRID" ? "GRID" : "TABLE"
-  const [allProduct, setAllProduct] = useLocalStorage("dashboard-products-v1", products)
+  const {
+    data: allProduct,
+    setData: setAllProduct,
+    loading,
+    error: loadError,
+    reload,
+    saveExtras,
+    removeExtras,
+  } = useProducts()
   const [paginationProduct, setPaginationProduct] = useState([])
   const [newProduct, setNewProduct] = useState(emptyProduct)
   const [search, setSearch] = useState("")
@@ -60,7 +71,7 @@ function Products() {
     setLayoutType(layoutType === "TABLE" ? "GRID" : "TABLE")
   }
 
-  const createNewProduct = () => {
+  const createNewProduct = async () => {
     if (!isValidProduct(newProduct)) {
       setError("عنوان محصول، قیمت بیشتر از صفر و موجودی معتبر را وارد کنید.")
       return false
@@ -73,17 +84,20 @@ function Products() {
     }
     setError("")
     const productToSave = normalizeProductSeo(newProduct, allProduct)
-    const saved = setAllProduct((prev) => [
-      ...prev,
-      {
-        ...productToSave,
-        id: Math.max(0, ...prev.map((p) => Number(p.id) || 0)) + 1,
-        price: Number(productToSave.price),
-        entity: Number(productToSave.entity),
-      },
-    ])
-    if (saved === false) {
-      setFieldErrors({ img: STORAGE_FULL_MESSAGE })
+    try {
+      const created = asRecord(await productsApi.create(fromProduct(productToSave)))
+      if (created) {
+        // Image/SEO have no API fields; keep them client-side by id.
+        if (!saveExtras(created.id, productToSave)) {
+          setFieldErrors({ img: STORAGE_FULL_MESSAGE })
+          return false
+        }
+        setAllProduct((prev) => [...prev, toProduct(created, productToSave)])
+      } else {
+        await reload()
+      }
+    } catch (err) {
+      setError(err.message)
       return false
     }
     setFieldErrors({})
@@ -91,9 +105,15 @@ function Products() {
     setNewProduct(emptyProduct())
   }
 
-  const removeProduct = (id) => {
+  const removeProduct = async (id) => {
     const index = allProduct.findIndex((product) => product.id === id)
     const removed = allProduct[index]
+    try {
+      await productsApi.remove(id)
+    } catch (err) {
+      toast({ title: "حذف محصول ناموفق بود", description: err.message })
+      return false
+    }
     setAllProduct((prev) => prev.filter((product) => product.id !== id))
     if (removed) {
       toast({
@@ -101,48 +121,75 @@ function Products() {
         description: removed.title,
         action: {
           label: "واگرد",
-          onClick: () =>
-            setAllProduct((prev) => {
-              if (prev.some((product) => product.id === id)) return prev
-              const next = [...prev]
-              next.splice(Math.min(index, next.length), 0, removed)
-              return next
-            }),
+          // Undo re-creates the product on the server (new id) and
+          // re-attaches its client-side image/SEO extras.
+          onClick: async () => {
+            try {
+              const created = asRecord(await productsApi.create(fromProduct(removed)))
+              if (created) {
+                saveExtras(created.id, removed)
+                removeExtras(id)
+                setAllProduct((prev) => {
+                  const next = [...prev]
+                  next.splice(Math.min(index, next.length), 0, toProduct(created, removed))
+                  return next
+                })
+              } else {
+                await reload()
+              }
+              toast({ title: "محصول بازگردانده شد", description: removed.title })
+            } catch (err) {
+              toast({ title: "بازگردانی ناموفق بود", description: err.message })
+            }
+          },
         },
       })
     }
   }
 
-  const toggleVisibility = (id) => {
+  const toggleVisibility = async (id) => {
     const product = allProduct.find((item) => item.id === id)
-    setAllProduct((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, isPublished: !item.isPublished } : item
-      )
-    )
-    if (product) {
-      toast({
-        title: product.isPublished ? "محصول غیرفعال شد" : "محصول فعال شد",
-        description: product.title,
-      })
+    if (!product) return
+    const updated = { ...product, isPublished: !product.isPublished }
+    try {
+      await productsApi.update(id, fromProduct(updated))
+    } catch (err) {
+      toast({ title: "تغییر وضعیت ناموفق بود", description: err.message })
+      return
     }
+    setAllProduct((prev) =>
+      prev.map((item) => (item.id === id ? updated : item))
+    )
+    toast({
+      title: product.isPublished ? "محصول غیرفعال شد" : "محصول فعال شد",
+      description: product.title,
+    })
   }
 
-  const editProduct = (updated) => {
+  const editProduct = async (updated) => {
     if (!isValidProduct(updated)) {
       return "عنوان محصول، قیمت بیشتر از صفر و موجودی معتبر را وارد کنید."
     }
     const seoError = validateProductSeo(updated, allProduct)
     if (seoError) return seoError
     const productToSave = normalizeProductSeo(updated, allProduct)
-    const saved = setAllProduct((prev) =>
-      prev.map((product) =>
-        product.id === updated.id
-          ? { ...productToSave, price: Number(productToSave.price), entity: Number(productToSave.entity) }
-          : product
+    try {
+      const saved = asRecord(
+        await productsApi.update(updated.id, fromProduct(productToSave))
       )
-    )
-    if (saved === false) return { field: "img", message: STORAGE_FULL_MESSAGE }
+      if (!saveExtras(updated.id, productToSave)) {
+        return { field: "img", message: STORAGE_FULL_MESSAGE }
+      }
+      setAllProduct((prev) =>
+        prev.map((product) =>
+          product.id === updated.id
+            ? toProduct(saved ?? { ...fromProduct(productToSave), id: updated.id }, productToSave)
+            : product
+        )
+      )
+    } catch (err) {
+      return err.message
+    }
     toast({ title: "تغییرات محصول ذخیره شد", description: productToSave.title })
   }
 
@@ -209,7 +256,11 @@ function Products() {
       <SectionTitle Title="لیست محصولات" Button={buttons} />
 
       <section className="mt-8 w-full">
-        {layoutType === "TABLE" ? (
+        {loading ? (
+          <ApiLoading />
+        ) : loadError ? (
+          <ApiError message={loadError} onRetry={reload} />
+        ) : layoutType === "TABLE" ? (
           <ProductsTableView
             products={filteredProducts}
             paginationProduct={paginationProduct}

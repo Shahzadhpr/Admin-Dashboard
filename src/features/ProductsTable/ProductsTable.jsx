@@ -8,18 +8,22 @@ import RemoveIcon from "./components/RemoveIcon"
 import ChangeVisibilityIcon from "./components/ChangeVisibilityIcon"
 import EditIcon from "./components/EditIcon"
 import {productsTableHeadRow} from "../../data/products" 
-import {products} from "../../data/products" 
 import { Link } from "react-router"
 import { MdOpenInNew } from "react-icons/md"
 import clsx from "clsx"
 import { useState } from "react"
-import useLocalStorage from "../../hooks/useLocalStorage"
+import useProducts from "../../hooks/useProducts"
+import { productsApi } from "../../services/api"
+import { asRecord, fromProduct, toProduct } from "../../services/mappers"
+import { ApiError, ApiLoading } from "../../components/common/ApiState"
+import { useToast } from "../../components/common/Toast"
 import { STORAGE_FULL_MESSAGE } from "./productImage"
 import { normalizeProductSeo, validateProductSeo } from "./productSeo"
 
 function ProductsTable() {
 
-  const [allProducts, setAllProducts] = useLocalStorage("dashboard-products-v1", products)
+  const { data: allProducts, setData: setAllProducts, loading, error, reload, saveExtras } = useProducts()
+  const { toast } = useToast()
   const [lastproduct, setLastproduct] = useState([])
  
   const Button = () => {
@@ -34,30 +38,56 @@ function ProductsTable() {
     );
   };
 
-  const removeModal = (id) => {
-    setAllProducts((prev) => prev.filter(product => product.id !== id))
+  const removeModal = async (id) => {
+    try {
+      await productsApi.remove(id)
+      setAllProducts((prev) => prev.filter(product => product.id !== id))
+      toast({ title: "محصول حذف شد" })
+    } catch (err) {
+      toast({ title: "حذف محصول ناموفق بود", description: err.message })
+      return false
+    }
   }
 
-  const changeVisibillity = (id) => {
-    setAllProducts((prev) => prev.map(product =>
-      product.id === id ? {...product, isPublished: !product.isPublished} : product
-    ))
+  const changeVisibillity = async (id) => {
+    const product = allProducts.find((item) => item.id === id)
+    if (!product) return
+    const updated = { ...product, isPublished: !product.isPublished }
+    try {
+      await productsApi.update(id, fromProduct(updated))
+      setAllProducts((prev) => prev.map(item => item.id === id ? updated : item))
+    } catch (err) {
+      toast({ title: "تغییر وضعیت ناموفق بود", description: err.message })
+    }
   }
 
-  const editProduct = (updated) => {
+  const editProduct = async (updated) => {
     if (!updated.title?.trim() || Number(updated.price) <= 0) {
       return "عنوان محصول و قیمت بیشتر از صفر را وارد کنید."
     }
     const seoError = validateProductSeo(updated, allProducts)
     if (seoError) return seoError
     const productToSave = normalizeProductSeo(updated, allProducts)
-    const saved = setAllProducts((prev) => prev.map(product =>
-      product.id === updated.id
-        ? {...productToSave, price: Number(productToSave.price), entity: Number(productToSave.entity)}
-        : product
-    ))
-    if (saved === false) return { field: "img", message: STORAGE_FULL_MESSAGE }
+    try {
+      const savedRecord = asRecord(
+        await productsApi.update(updated.id, fromProduct(productToSave))
+      )
+      if (!saveExtras(updated.id, productToSave)) {
+        return { field: "img", message: STORAGE_FULL_MESSAGE }
+      }
+      setAllProducts((prev) => prev.map(product =>
+        product.id === updated.id
+          ? toProduct(savedRecord ?? { ...fromProduct(productToSave), id: updated.id }, productToSave)
+          : product
+      ))
+      toast({ title: "تغییرات محصول ذخیره شد", description: productToSave.title })
+    } catch (err) {
+      return err.message
+    }
   }
+
+  if (loading) return <div className="mb-6"><ApiLoading rows={4} /></div>
+  if (error) return <div className="mb-6"><ApiError message={error} onRetry={reload} /></div>
 
   return (
     <div className="mb-6">

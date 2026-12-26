@@ -8,6 +8,7 @@ import AddProductFields from "./AddProductFields"
 // - a string: form-level error message, keep the modal open
 // - { field, message }: field-level error, keep the modal open
 // - false: keep the modal open with a generic message
+// The handler may be async (real API); the modal waits for it.
 const EditIcon = ({product, handler}) => {
   const [draft, setDraft] = useState(product)
   const [fieldErrors, setFieldErrors] = useState({})
@@ -19,8 +20,8 @@ const EditIcon = ({product, handler}) => {
     </button>
   )
 
-  const submitHandler = () => {
-    const result = handler?.(draft)
+  const submitHandler = async () => {
+    const result = await handler?.(draft)
     if (typeof result === "string") {
       setFieldErrors({})
       setFormError(result)

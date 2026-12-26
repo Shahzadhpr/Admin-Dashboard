@@ -6,8 +6,8 @@ import ProductsTable from "../../features/ProductsTable/ProductsTable";
 import QuickOverview from "../../features/QuickOverview/QuickOverview";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
-import { products } from "../../data/products";
 import useApiResource from "../../hooks/useApiResource";
+import useProducts from "../../hooks/useProducts";
 import { usersApi } from "../../services/api";
 import { asList, toUser } from "../../services/mappers";
 import { useCallback } from "react";
@@ -16,7 +16,7 @@ import ticketsData from "../../data/tickets";
 function Home() {
   useTitle("صفحه‌ی اصلی");
   const navigate = useNavigate();
-  const [allProducts] = useLocalStorage("dashboard-products-v1", products);
+  const { data: allProducts } = useProducts();
   const loadUsers = useCallback(async () => asList(await usersApi.list()).map(toUser), []);
   const { data: allUsers } = useApiResource(loadUsers);
   const [allTickets] = useLocalStorage("dashboard-tickets-v1", ticketsData);
