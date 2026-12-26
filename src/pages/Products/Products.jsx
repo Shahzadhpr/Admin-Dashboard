@@ -18,6 +18,10 @@ import {
   normalizeProductSeo,
   validateProductSeo,
 } from "../../features/ProductsTable/productSeo"
+import {
+  filterProducts,
+  isValidProduct,
+} from "../../features/ProductsTable/productLogic"
 
 const emptyProduct = () => ({
   id: createId(),
@@ -29,12 +33,6 @@ const emptyProduct = () => ({
   entity: "",
   seo: emptySeo(),
 })
-
-const isValidProduct = (product) =>
-  product.title.trim().length >= 3 &&
-  Number(product.price) > 0 &&
-  Number.isInteger(Number(product.entity)) &&
-  Number(product.entity) >= 0
 
 function Products() {
   useTitle("محصولات")
@@ -50,16 +48,10 @@ function Products() {
   const [error, setError] = useState("")
   const [fieldErrors, setFieldErrors] = useState({})
 
-  const filteredProducts = useMemo(() => {
-    const query = search.trim().toLowerCase()
-    return allProduct.filter((product) => {
-      const matchesStatus =
-        statusFilter === "ALL" ||
-        (statusFilter === "PUBLISHED" ? product.isPublished : !product.isPublished)
-      const matchesSearch = !query || product.title.toLowerCase().includes(query)
-      return matchesStatus && matchesSearch
-    })
-  }, [allProduct, search, statusFilter])
+  const filteredProducts = useMemo(
+    () => filterProducts(allProduct, search, statusFilter),
+    [allProduct, search, statusFilter]
+  )
 
   const toggleLayout = () => {
     setLayoutType(layoutType === "TABLE" ? "GRID" : "TABLE")

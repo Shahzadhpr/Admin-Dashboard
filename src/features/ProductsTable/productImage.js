@@ -3,7 +3,7 @@
 // the product's existing `img` field (localStorage), so no model change
 // is needed when real uploads arrive later.
 
-import { PRODUCT_IMG } from "../../assets/defaultProductImage";
+import { PRODUCT_IMG } from "../../assets/defaultProductImage.js";
 
 // Sentinel stored in product data / localStorage for "no custom image";
 // renderers resolve it to the optimized embedded WebP via resolveProductImg,
