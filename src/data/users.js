@@ -13,6 +13,21 @@ export const userRoles = [
   },
 ];
 
+export const userStatuses = [
+  { label: "فعال", value: "ACTIVE" },
+  { label: "غیرفعال", value: "INACTIVE" },
+];
+
+export const usersTableHeadRow = [
+  "شناسه",
+  "کاربر",
+  "شماره تماس",
+  "نقش",
+  "وضعیت",
+  "تاریخ ثبت‌نام",
+  "عملیات",
+];
+
 const users = [
   {
     id: 1,
@@ -22,6 +37,8 @@ const users = [
     email: "peymangeek@gmail.com",
     role: userRoles[1],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/01/12",
   },
   {
     id: 2,
@@ -31,6 +48,8 @@ const users = [
     email: "reza2@example.com",
     role: userRoles[0],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/02/03",
   },
   {
     id: 3,
@@ -40,6 +59,8 @@ const users = [
     email: "mohammad3@example.com",
     role: userRoles[2],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/02/21",
   },
   {
     id: 4,
@@ -49,6 +70,8 @@ const users = [
     email: "zahra4@example.com",
     role: userRoles[0],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/03/08",
   },
   {
     id: 5,
@@ -58,6 +81,8 @@ const users = [
     email: "sara5@example.com",
     role: userRoles[1],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/03/19",
   },
   {
     id: 6,
@@ -67,6 +92,8 @@ const users = [
     email: "amir6@example.com",
     role: userRoles[2],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/04/02",
   },
   {
     id: 7,
@@ -76,6 +103,8 @@ const users = [
     email: "ali7@example.com",
     role: userRoles[0],
     profile: "/images/profile-avatar-user.jpg",
+    status: "INACTIVE",
+    joinedAt: "1404/04/17",
   },
   {
     id: 8,
@@ -85,6 +114,8 @@ const users = [
     email: "reza8@example.com",
     role: userRoles[1],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/05/01",
   },
   {
     id: 9,
@@ -94,6 +125,8 @@ const users = [
     email: "mohammad9@example.com",
     role: userRoles[2],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/05/14",
   },
   {
     id: 10,
@@ -103,6 +136,8 @@ const users = [
     email: "zahra10@example.com",
     role: userRoles[0],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/06/05",
   },
   {
     id: 11,
@@ -112,6 +147,8 @@ const users = [
     email: "sara11@example.com",
     role: userRoles[2],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/06/22",
   },
   {
     id: 12,
@@ -121,6 +158,8 @@ const users = [
     email: "amir12@example.com",
     role: userRoles[0],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/07/09",
   },
   {
     id: 13,
@@ -130,6 +169,8 @@ const users = [
     email: "ali13@example.com",
     role: userRoles[1],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/07/25",
   },
   {
     id: 14,
@@ -139,6 +180,8 @@ const users = [
     email: "reza14@example.com",
     role: userRoles[2],
     profile: "/images/profile-avatar-user.jpg",
+    status: "INACTIVE",
+    joinedAt: "1404/08/11",
   },
   {
     id: 15,
@@ -148,6 +191,8 @@ const users = [
     email: "mohammad15@example.com",
     role: userRoles[0],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/08/28",
   },
   {
     id: 16,
@@ -157,6 +202,8 @@ const users = [
     email: "zahra16@example.com",
     role: userRoles[2],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/09/10",
   },
   {
     id: 17,
@@ -166,6 +213,8 @@ const users = [
     email: "sara17@example.com",
     role: userRoles[0],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/09/24",
   },
   {
     id: 18,
@@ -175,6 +224,8 @@ const users = [
     email: "amir18@example.com",
     role: userRoles[1],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/10/06",
   },
   {
     id: 19,
@@ -184,6 +235,8 @@ const users = [
     email: "ali19@example.com",
     role: userRoles[0],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/10/18",
   },
   {
     id: 20,
@@ -193,6 +246,8 @@ const users = [
     email: "reza20@example.com",
     role: userRoles[2],
     profile: "/images/profile-avatar-user.jpg",
+    status: "ACTIVE",
+    joinedAt: "1404/11/02",
   },
 ];
 
