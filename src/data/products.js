@@ -17,7 +17,7 @@ export const productsAllTableHeadRow = [
 ];
 
 const STATIC_DESCRIPTION =
-  "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و";
+  "گوشی هوشمندی با نمایشگر باکیفیت، دوربین قدرتمند و باتری بادوام؛ انتخابی مناسب برای استفاده روزمره، عکاسی و اجرای روان برنامه‌ها.";
 
 const STATIC_PRODUCT_IMG = "/images/product-img.png";
 
@@ -29,7 +29,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 289_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 24,
   },
   {
     id: 2,
@@ -38,7 +38,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 260_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 18,
   },
   {
     id: 3,
@@ -47,7 +47,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 190_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 42,
   },
   {
     id: 4,
@@ -56,7 +56,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 210_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 15,
   },
   {
     id: 5,
@@ -65,7 +65,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 170_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 31,
   },
   {
     id: 6,
@@ -74,7 +74,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 160_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 27,
   },
   {
     id: 7,
@@ -83,7 +83,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 250_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 12,
   },
   {
     id: 8,
@@ -92,7 +92,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 200_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 38,
   },
   {
     id: 9,
@@ -101,7 +101,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 150_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 21,
   },
   {
     id: 10,
@@ -110,7 +110,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 150_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 16,
   },
   {
     id: 11,
@@ -119,7 +119,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 10_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 29,
   },
   {
     id: 12,
@@ -128,7 +128,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 50_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 34,
   },
   {
     id: 13,
@@ -137,7 +137,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 180_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 19,
   },
   {
     id: 14,
@@ -146,7 +146,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 220_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 44,
   },
   {
     id: 15,
@@ -155,7 +155,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 140_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 23,
   },
   {
   id: 16,
@@ -164,7 +164,7 @@ export const products = [
   img: STATIC_PRODUCT_IMG,
   isPublished: true,
   price: 310_000_000,
-  entity: Math.floor(Math.random() * 191) + 10,
+  entity: 11,
   },
   {
     id: 17,
@@ -173,7 +173,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 270_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 36,
   },
   {
     id: 18,
@@ -182,7 +182,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 230_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 28,
   },
   {
     id: 19,
@@ -191,7 +191,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 195_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 14,
   },
   {
     id: 20,
@@ -200,7 +200,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 175_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 40,
   },
   {
     id: 21,
@@ -209,7 +209,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 185_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 17,
   },
   {
     id: 22,
@@ -218,7 +218,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 200_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 33,
   },
   {
     id: 23,
@@ -227,7 +227,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 165_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 25,
   },
   {
     id: 24,
@@ -236,7 +236,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 420_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 13,
   },
   {
     id: 25,
@@ -245,7 +245,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 220_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 39,
   },
   {
     id: 26,
@@ -254,7 +254,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 180_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 22,
   },
   {
     id: 27,
@@ -263,7 +263,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 160_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 30,
   },
   {
     id: 28,
@@ -272,7 +272,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 145_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 20,
   },
   {
     id: 29,
@@ -281,7 +281,7 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: true,
     price: 75_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 35,
   },
   {
     id: 30,
@@ -290,6 +290,6 @@ export const products = [
     img: STATIC_PRODUCT_IMG,
     isPublished: false,
     price: 130_000_000,
-    entity: Math.floor(Math.random() * 191) + 10,
+    entity: 26,
   },
 ];

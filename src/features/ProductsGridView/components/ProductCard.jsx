@@ -1,12 +1,13 @@
 import clsx from "clsx";
 import { BiShoppingBag } from "react-icons/bi";
 import { BsEye, BsEyeSlash } from "react-icons/bs";
-import { FiEdit2, FiTrash2 } from "react-icons/fi";
-import { MdVisibility } from "react-icons/md";
+import RemoveIcon from "../../ProductsTable/components/RemoveIcon";
+import ChangeVisibilityIcon from "../../ProductsTable/components/ChangeVisibilityIcon";
+import EditIcon from "../../ProductsTable/components/EditIcon";
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, onRemove, onToggleVisibility, onEdit }) => {
   return (
-    <article className="group w-full overflow-hidden rounded-xl border primary-border-color bg-white p-4 space-y-3 transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-500/10">
+    <article className="group w-full overflow-hidden rounded-xl border primary-border-color bg-white p-4 space-y-3 transition-all duration-300 hover:-translate-y-1.5 hover:border-teal-300 hover:shadow-xl hover:shadow-teal-500/10">
       
       <header className="h-[200px] w-full overflow-hidden rounded-lg">
         <img
@@ -17,7 +18,7 @@ const ProductCard = ({ product }) => {
       </header>
 
       <main className="space-y-2">
-        <h2 className="font-bold! line-clamp-2 transition-colors duration-300 group-hover:text-blue-600">
+        <h2 className="font-bold! line-clamp-2 transition-colors duration-300 group-hover:text-teal-700">
           {product.title}
         </h2>
 
@@ -53,7 +54,7 @@ const ProductCard = ({ product }) => {
             <span>تعداد موجودی:</span>
 
             <span className="font-semibold">
-              {product.entity}
+              {Number(product.entity).toLocaleString('fa-IR')}
             </span>
           </div>
         </div>
@@ -62,7 +63,7 @@ const ProductCard = ({ product }) => {
       <footer className="flex items-center justify-between">
         <div className="inline-flex items-center gap-1">
           <span className="text-lg font-black">
-            {product.price.toLocaleString()}
+            {Number(product.price).toLocaleString('fa-IR')}
           </span>
 
           <span className="text-xs text-zinc-500">
@@ -70,28 +71,11 @@ const ProductCard = ({ product }) => {
           </span>
         </div>
 
-        <div className="flex cursor-pointer items-center gap-1 text-lg transition-all duration-300 group-hover:text-blue-600">
+        <div className="flex cursor-pointer items-center gap-1 text-lg transition-all duration-300 group-hover:text-teal-700">
             <div className="flex items-center gap-2 text-lg text-zinc-500">
-                <button
-                  type="button"
-                  className="cursor-pointer transition-colors hover:text-blue-600"
-                >
-                  <FiEdit2 />
-                </button>
-
-                <button
-                  type="button"
-                  className="cursor-pointer transition-colors hover:text-green-600"
-                >
-                  <MdVisibility />
-                </button>
-
-                <button
-                  type="button"
-                  className="cursor-pointer transition-colors hover:text-red-500"
-                >
-                  <FiTrash2 />
-                </button>
+                <EditIcon key={`${product.id}-${product.title}-${product.price}`} product={product} handler={onEdit} />
+                <ChangeVisibilityIcon product={product} handler={onToggleVisibility} />
+                <RemoveIcon product={product} handler={onRemove} />
             </div>
         </div>
       </footer>

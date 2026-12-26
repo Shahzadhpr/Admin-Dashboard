@@ -1,12 +1,26 @@
+import { useState } from "react"
 import { BiEdit } from "react-icons/bi"
 import Modal from "../../../components/common/Modal"
+import AddPruductFildes from "./AddPruductFildes"
 
-const EditIcon = () => {
+const EditIcon = ({product, handler}) => {
+  const [draft, setDraft] = useState(product)
 
-  const Trigger = () => <button className="text-green-500 cursor-pointer text-lg"><BiEdit/></button>
+  const Trigger = () => (
+    <button type="button" aria-label={`ویرایش ${product.title}`} className="text-green-600 cursor-pointer text-lg hover:scale-110 transition-transform">
+      <BiEdit/>
+    </button>
+  )
 
   return (
-    <Modal title="تغییر جزئیات محصول" Trigger={<Trigger/>}></Modal>
+    <Modal
+      title="ویرایش محصول"
+      submitLabel="ذخیره تغییرات"
+      Trigger={<Trigger/>}
+      onSubmit={() => handler?.(draft)}
+    >
+      <AddPruductFildes newProduct={draft} onChange={setDraft}/>
+    </Modal>
   )
 }
 

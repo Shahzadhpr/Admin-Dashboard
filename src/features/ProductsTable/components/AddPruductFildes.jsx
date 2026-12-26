@@ -11,7 +11,7 @@ const AddPruductFildes = ({newProduct, onChange}) => {
 
     const product = {
         ...newProduct,
-        [key]: key === "price" ? Number(value) : value
+        [key]: key === "price" || key === "entity" ? Number(value) : value
     }
     
     onChange(product)
@@ -19,7 +19,7 @@ const AddPruductFildes = ({newProduct, onChange}) => {
   }
 
   const inputClass =
-    "mt-2 block w-full h-11 rounded-lg border primary-border-color bg-zinc-50 px-3 text-sm text-zinc-800 shadow-sm outline-none transition-all duration-200 placeholder:text-zinc-400 hover:border-zinc-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10";
+    "mt-2 block w-full h-11 rounded-lg border primary-border-color bg-zinc-50 px-3 text-sm text-zinc-800 shadow-sm outline-none transition-all duration-200 placeholder:text-zinc-400 hover:border-zinc-300 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10";
 
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -43,7 +43,8 @@ const AddPruductFildes = ({newProduct, onChange}) => {
           ) : field.type === "select" ? (
             <select
               className={`${inputClass} cursor-pointer`}
-              defaultValue="false"
+              value={String(Boolean(newProduct.isPublished))}
+              onChange={(event) => onChangeHandler("isPublished", event.target.value === "true")}
             >
               <option value="true">فعال</option>
               <option value="false">غیرفعال</option>

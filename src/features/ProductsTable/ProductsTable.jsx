@@ -13,10 +13,12 @@ import { Link } from "react-router"
 import { MdOpenInNew } from "react-icons/md"
 import clsx from "clsx"
 import { useState } from "react"
+import useLocalStorage from "../../hooks/useLocalStorage"
 
 function ProductsTable() {
 
-  const[lastproduct, setLastproduct] = useState([...products])
+  const [allProducts, setAllProducts] = useLocalStorage("dashboard-products-v1", products)
+  const [lastproduct, setLastproduct] = useState([])
  
   const Button = () => {
     return (
@@ -31,24 +33,29 @@ function ProductsTable() {
   };
 
   const removeModal = (id) => {
-    const newProduct = lastproduct.filter(product => product.id !== id)
-    setLastproduct(newProduct)
+    setAllProducts((prev) => prev.filter(product => product.id !== id))
   }
 
   const changeVisibillity = (id) => {
-    const newProduct = lastproduct.map(product => {
-      return product.id === id ? {...product, isPublished: !product.isPublished} : {...product}
-    })
+    setAllProducts((prev) => prev.map(product =>
+      product.id === id ? {...product, isPublished: !product.isPublished} : product
+    ))
+  }
 
-    setLastproduct(newProduct)
-
+  const editProduct = (updated) => {
+    if (!updated.title?.trim() || Number(updated.price) <= 0) return false
+    setAllProducts((prev) => prev.map(product =>
+      product.id === updated.id
+        ? {...updated, price: Number(updated.price), entity: Number(updated.entity)}
+        : product
+    ))
   }
 
   return (
-    <div className="mb-20">
+    <div className="mb-6">
       <Table 
       header={{ title: "لیست محصولات", Buttons: Button }} 
-      pagination={{item: products, setItem: setLastproduct, itemPerPages: 6}}>
+      pagination={{item: allProducts, setItem: setLastproduct, itemPerPages: 6}}>
 
         <TableHead>
           {productsTableHeadRow.map((item, index) => (
@@ -59,7 +66,7 @@ function ProductsTable() {
         <TableBody>
           {lastproduct.map((product) => (
             <TableRow key={product.id}>
-              <Tablecell>{product.id}</Tablecell>
+              <Tablecell>{Number(product.id).toLocaleString('fa-IR')}</Tablecell>
               <Tablecell>{product.title}</Tablecell>
 
               <Tablecell>
@@ -69,14 +76,14 @@ function ProductsTable() {
               </Tablecell>
 
               <Tablecell>
-                <p>{product.price.toLocaleString()} تومان</p>
+                <p>{Number(product.price).toLocaleString('fa-IR')} تومان</p>
               </Tablecell>
 
               <Tablecell>
                 <div className="flex items-center gap-2">
                   <RemoveIcon product={product} handler={removeModal}/>
                   <ChangeVisibilityIcon product={product} handler={changeVisibillity}/>
-                  <EditIcon product={product}/>
+                  <EditIcon key={`${product.id}-${product.title}-${product.price}`} product={product} handler={editProduct}/>
                 </div>
               </Tablecell>
             </TableRow>

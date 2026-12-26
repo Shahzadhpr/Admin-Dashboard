@@ -1,4 +1,3 @@
-import { useState } from "react"
 import TableBody from "../../components/common/Table/components/TableBody"
 import Tablecell from "../../components/common/Table/components/Tablecell"
 import TableHead from "../../components/common/Table/components/TableHead"
@@ -11,41 +10,26 @@ import RemoveIcon from "../ProductsTable/components/RemoveIcon"
 import ChangeVisibilityIcon from "../ProductsTable/components/ChangeVisibilityIcon"
 import EditIcon from "../ProductsTable/components/EditIcon"
 
-const ProductsTableView = ({products, setProduct, paginationProduct}) => {
-
-  const removeModal = (id) => {
-    const newProduct = paginationProduct.filter(product => product.id !== id)
-    setProduct(newProduct)
-  }
-
-  const changeVisibillity = (id) => {
-    const newProduct = paginationProduct.map(product => {
-      return product.id === id ? {...product, isPublished: !product.isPublished} : {...product}
-    })
-
-    setProduct(newProduct)
-
-  }
-
+const ProductsTableView = ({products, setProduct, paginationProduct, header, onRemove, onToggleVisibility, onEdit}) => {
   return (
     <div>
       <Table
-      header={{ title: "لیست محصولات"}}
+      header={header}
       pagination={{item: products, setItem: setProduct, itemPerPages: 10}}>
 
         <TableHead>
-          {productsAllTableHeadRow.map(product => {
-              return <TableHeadCell key={product.id}>{product}</TableHeadCell>
+          {productsAllTableHeadRow.map(item => {
+              return <TableHeadCell key={item}>{item}</TableHeadCell>
           })}
         </TableHead>
-  
+
         <TableBody>
           {paginationProduct.map((product) => (
             <TableRow key={product.id}>
-              <Tablecell>{product.id}</Tablecell>  {/* {item.id.slice(0,10)}... */}
-              <Tablecell>{product.title}</Tablecell>
+              <Tablecell>{Number(product.id).toLocaleString("fa-IR")}</Tablecell>
+              <Tablecell><span className="font-medium text-zinc-800">{product.title}</span></Tablecell>
               <Tablecell>
-                <img src={product.img} alt={product.title} className="w-[100px] border primary-border-color object-cover" />
+                <img src={product.img} alt={product.title} className="h-10 w-14 rounded-md border primary-border-color object-cover" />
               </Tablecell>
 
               <Tablecell>
@@ -55,21 +39,24 @@ const ProductsTableView = ({products, setProduct, paginationProduct}) => {
               </Tablecell>
 
               <Tablecell>
-                <p>{product.price.toLocaleString()} تومان</p>
+                <p>{Number(product.price).toLocaleString("fa-IR")} تومان</p>
               </Tablecell>
 
-              <Tablecell>{product.entity}</Tablecell>
+              <Tablecell>{Number(product.entity).toLocaleString("fa-IR")}</Tablecell>
               <Tablecell>
                 <div className="flex items-center gap-2">
-                  <RemoveIcon product={product} handler={removeModal}/>
-                  <ChangeVisibilityIcon product={product} handler={changeVisibillity}/>
-                  <EditIcon product={product}/>
+                  <RemoveIcon product={product} handler={onRemove}/>
+                  <ChangeVisibilityIcon product={product} handler={onToggleVisibility}/>
+                  <EditIcon key={`${product.id}-${product.title}-${product.price}`} product={product} handler={onEdit}/>
                 </div>
               </Tablecell>
             </TableRow>
           ))}
         </TableBody>
 
+        {products.length === 0 && (
+          <p className="py-12 text-center text-sm text-zinc-500">محصولی با این مشخصات پیدا نشد.</p>
+        )}
       </Table>
     </div>
   )
