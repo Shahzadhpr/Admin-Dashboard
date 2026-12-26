@@ -10,6 +10,7 @@ import AddProductFields from "../../features/ProductsTable/components/AddProduct
 import useLocalStorage from "../../hooks/useLocalStorage"
 import useTitle from "../../hooks/useTitle"
 import { useToast } from "../../components/common/Toast"
+import { emptyStateProps } from "../../components/common/EmptyState"
 import {
   DEFAULT_PRODUCT_IMG,
   STORAGE_FULL_MESSAGE,
@@ -245,6 +246,7 @@ function Products() {
               onRemove={removeProduct}
               onToggleVisibility={toggleVisibility}
               onEdit={editProduct}
+              emptyState={emptyStateProps(tableHeader)}
             />
           </>
         )}

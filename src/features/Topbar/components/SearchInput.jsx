@@ -6,6 +6,7 @@ import { products } from "../../../data/products"
 import usersData from "../../../data/users"
 import ticketsData from "../../../data/tickets"
 import commentsData from "../../../data/comments"
+import EmptyState from "../../../components/common/EmptyState"
 
 function SearchInput() {
   const [query, setQuery] = useState("")
@@ -75,7 +76,7 @@ function SearchInput() {
               <span className="badge success-badge shrink-0">{result.type}</span>
             </Link>
           )) : (
-            <p className="px-4 py-5 text-sm text-zinc-500 text-center">نتیجه‌ای پیدا نشد.</p>
+            <EmptyState compact title="نتیجه‌ای پیدا نشد" description="عبارت دیگری را امتحان کنید." />
           )}
         </div>
       )}

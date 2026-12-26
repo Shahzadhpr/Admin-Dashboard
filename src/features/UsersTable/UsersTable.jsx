@@ -13,6 +13,7 @@ import { usersTableHeadRow } from "../../data/users";
 import UserFields from "./components/UserFields";
 import { AVATAR_URL } from "../../data/constants";
 import SafeImage from "../../components/common/SafeImage";
+import EmptyState, { emptyStateProps } from "../../components/common/EmptyState";
 
 const roleBadge = {
   ADMIN: "text-violet-600 bg-violet-500/10 border-violet-500/20",
@@ -111,7 +112,7 @@ const UsersTable = ({ users, paginationUsers, setPaginationUsers, header, onEdit
       </TableBody>
 
       {users.length === 0 && (
-        <p className="py-12 text-center text-sm text-zinc-500">کاربری با این مشخصات پیدا نشد.</p>
+        <EmptyState title="کاربری پیدا نشد" {...emptyStateProps(header)} />
       )}
     </Table>
   );

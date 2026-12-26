@@ -12,6 +12,7 @@ import EditIcon from "../ProductsTable/components/EditIcon"
 import { resolveProductImg } from "../ProductsTable/productImage"
 import { PRODUCT_IMG } from "../../assets/defaultProductImage"
 import SafeImage from "../../components/common/SafeImage"
+import EmptyState, { emptyStateProps } from "../../components/common/EmptyState"
 
 const ProductsTableView = ({products, setProduct, paginationProduct, header, onRemove, onToggleVisibility, onEdit}) => {
   return (
@@ -58,7 +59,7 @@ const ProductsTableView = ({products, setProduct, paginationProduct, header, onR
         </TableBody>
 
         {products.length === 0 && (
-          <p className="py-12 text-center text-sm text-zinc-500">محصولی با این مشخصات پیدا نشد.</p>
+          <EmptyState title="محصولی پیدا نشد" {...emptyStateProps(header)} />
         )}
       </Table>
     </div>

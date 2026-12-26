@@ -11,6 +11,7 @@ import Modal from "../../components/common/Modal";
 import { ticketPriorities, ticketStatuses, ticketsTableHeadRow } from "../../data/tickets";
 import { AVATAR_URL } from "../../data/constants";
 import SafeImage from "../../components/common/SafeImage";
+import EmptyState, { emptyStateProps } from "../../components/common/EmptyState";
 
 export const statusBadge = {
   OPEN: "text-amber-600 bg-amber-500/10 border-amber-500/20",
@@ -78,7 +79,7 @@ const TicketsTable = ({ tickets, paginationTickets, setPaginationTickets, header
         </TableRow>
       ))}
     </TableBody>
-    {tickets.length === 0 && <p className="py-12 text-center text-sm text-zinc-500">تیکتی با این مشخصات پیدا نشد.</p>}
+    {tickets.length === 0 && <EmptyState title="تیکتی پیدا نشد" {...emptyStateProps(header)} />}
   </Table>
 );
 

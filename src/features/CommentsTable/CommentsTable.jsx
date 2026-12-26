@@ -11,6 +11,7 @@ import Modal from "../../components/common/Modal";
 import { commentStatuses, commentsTableHeadRow } from "../../data/comments";
 import { AVATAR_URL } from "../../data/constants";
 import SafeImage from "../../components/common/SafeImage";
+import EmptyState, { emptyStateProps } from "../../components/common/EmptyState";
 
 const statusBadge = {
   PENDING: "text-amber-600 bg-amber-500/10 border-amber-500/20",
@@ -100,7 +101,7 @@ const CommentsTable = ({ comments, paginationComments, setPaginationComments, he
         </TableRow>
       ))}
     </TableBody>
-    {comments.length === 0 && <p className="py-12 text-center text-sm text-zinc-500">کامنتی با این مشخصات پیدا نشد.</p>}
+    {comments.length === 0 && <EmptyState title="کامنتی پیدا نشد" {...emptyStateProps(header)} />}
   </Table>
 );
 
