@@ -3,7 +3,7 @@ import { Link } from "react-router"
 
 const ProductCart = ({ title, description, price, img }) => {
   return (
-    <article className="flex duration-150 bg-white shadow hover:bg-gradient-to-t hover:from-neutral-100/70 hover:scale-101 border primary-border-color p-3 rounded-md h-30 items-center grow gap-3 cursor-pointer">
+    <article className="flex duration-150 bg-white shadow-sm hover:bg-gradient-to-t hover:from-neutral-100/70 hover:scale-101 border primary-border-color p-3 rounded-md h-30 items-center grow gap-3 cursor-pointer">
       <div className="size-20! min-w-20 max-w-20">
         <img
           src={img}
@@ -26,7 +26,7 @@ const ProductCart = ({ title, description, price, img }) => {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1">
             <span className="text-sm font-bold">
-              {Number(price).toLocaleString()}
+              {Number(price).toLocaleString('fa-IR')}
             </span>
     
             <span className="text-xs text-neutral-500">
@@ -35,7 +35,7 @@ const ProductCart = ({ title, description, price, img }) => {
           </div>
     
           <Link
-            to="/products"
+            to="/Products"
             className="text-sm text-neutral-400 hover:text-neutral-600"
           >
             <FaEllipsisV />

@@ -3,7 +3,7 @@ import LastUsers from "./components/LastUsers"
 
 const QuickOverview = () => {
   return (
-    <div className="mb-20 space-y-10 grid grid-cols-5 items-start *:p-5 *:border *:primary-border-color *:bg-white *:rounded-xl gap-5 *:shadow">
+    <div className="mb-16 grid grid-cols-1 lg:grid-cols-5 items-start *:p-4 sm:*:p-5 *:border *:primary-border-color *:bg-white *:rounded-xl gap-5 *:shadow-sm">
       <LastProducts />
       <LastUsers />
     </div>

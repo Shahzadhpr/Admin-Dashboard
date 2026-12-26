@@ -9,7 +9,7 @@ function SummaryCart({ title, value, Icon }) {
         </div>
       </div>
       <p className="text-4xl">
-        <strong>{value}</strong>
+        <strong>{Number(value).toLocaleString('fa-IR')}</strong>
         <span className="text-base text-zinc-600"> عدد</span>
       </p>
     </article>

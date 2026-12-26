@@ -1,22 +1,17 @@
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { generateSummaries } from "../../utils/home";
 
-function DetailsCharts() {
+function DetailsCharts({ counts }) {
 
-    const data = generateSummaries({
-        productsLength: 160,
-        usersLength: 343,
-        ticketsLength: 45,
-        adminsLength: 22,
-    });
+    const data = generateSummaries(counts);
 
     return (
-      <div className="bg-white rounded-xl border-2 primary-border-color py-6 pr-10 pl-4 my-20">
+      <div className="bg-white rounded-xl border-2 primary-border-color py-6 px-4 sm:pr-10 my-6 shadow-sm">
       <p className="font-IRANSansX text-zinc-900 font-bold text-lg">
         آمار کلی داشبورد
       </p>
 
-      <div className="w-full h-[400px]">
+      <div className="w-full h-[300px] sm:h-[400px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
@@ -26,7 +21,7 @@ function DetailsCharts() {
           >
             <Bar
               dataKey="value"
-              fill="#82ca9d"
+              fill="#0d9488"
               radius={[10, 10, 0, 0]}
             />
 
@@ -44,7 +39,7 @@ function DetailsCharts() {
                     <p className="font-IRANSansX text-sm text-zinc-700">
                       {title}:{" "}
                       <span className="font-bold text-zinc-900">
-                        {value}
+                        {Number(value).toLocaleString('fa-IR')}
                       </span>
                     </p>
                   </div>

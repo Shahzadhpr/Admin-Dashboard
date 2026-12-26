@@ -1,45 +1,46 @@
-import { useState } from "react";
 import { useNavigate } from "react-router";
 import SectionTitle from "../../components/common/SectionTitle";
 import Summaries from "../../features/Summaries/Summaries";
 import DetailsCharts from "../../features/DetailsCharts/DetailsCharts";
 import ProductsTable from "../../features/ProductsTable/ProductsTable";
 import QuickOverview from "../../features/QuickOverview/QuickOverview";
-import useToggle from "../../hooks/useToggle";
+import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
+import { products } from "../../data/products";
+import usersData from "../../data/users";
+import ticketsData from "../../data/tickets";
 
 function Home() {
-  useTitle("صفحه‌ی اصلی")
-  const [isRedirecting, toggle] = useToggle()
+  useTitle("صفحه‌ی اصلی");
   const navigate = useNavigate();
+  const [allProducts] = useLocalStorage("dashboard-products-v1", products);
+  const [allUsers] = useLocalStorage("dashboard-users-v1", usersData);
+  const [allTickets] = useLocalStorage("dashboard-tickets-v1", ticketsData);
 
-  const CTAbutton = () => {
-    const clickHandler = () => {
-      toggle();
-      navigate("/Products");
-    };
-
-    return (
-      <button
-        onClick={clickHandler}
-        className="text-white primary-bg px-4 py-2 text-sm cursor-pointer hover:opacity-90 rounded-md"
-      >
-        {isRedirecting ? "در حال انتقال" : "ایجاد محصول"}
-      </button>
-    );
+  const counts = {
+    productsLength: allProducts.length,
+    usersLength: allUsers.length,
+    ticketsLength: allTickets.length,
+    adminsLength: allUsers.filter((user) => user.role?.value === "ADMIN").length,
   };
 
+  const CTAbutton = () => (
+    <button
+      type="button"
+      onClick={() => navigate("/Products")}
+      className="text-white primary-bg px-4 py-2 text-sm cursor-pointer hover:opacity-90 rounded-md"
+    >
+      ایجاد محصول
+    </button>
+  );
+
   return (
-    <div className="container">
+    <div className="container pb-4">
       <SectionTitle Title="داشبورد" Button={CTAbutton} />
-
-      <Summaries/>
-
-      <div>
-        <DetailsCharts/>
-        <ProductsTable/>
-        <QuickOverview/>
-      </div>
+      <Summaries counts={counts} />
+      <DetailsCharts counts={counts} />
+      <ProductsTable />
+      <QuickOverview />
     </div>
   );
 }
