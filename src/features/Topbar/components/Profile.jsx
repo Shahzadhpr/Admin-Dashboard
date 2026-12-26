@@ -9,7 +9,10 @@ function Profile() {
         <img
           className="size-full rounded-full object-cover"
           src={AVATAR_URL}
-          alt="User Avatar"
+          alt="عکس پروفایل مدیر"
+          width={40}
+          height={40}
+          decoding="async"
         />
       </div>
       <div className="hidden sm:block">

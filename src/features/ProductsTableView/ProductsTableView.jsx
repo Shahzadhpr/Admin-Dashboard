@@ -9,6 +9,7 @@ import clsx from "clsx"
 import RemoveIcon from "../ProductsTable/components/RemoveIcon"
 import ChangeVisibilityIcon from "../ProductsTable/components/ChangeVisibilityIcon"
 import EditIcon from "../ProductsTable/components/EditIcon"
+import { resolveProductImg } from "../ProductsTable/productImage"
 
 const ProductsTableView = ({products, setProduct, paginationProduct, header, onRemove, onToggleVisibility, onEdit}) => {
   return (
@@ -29,7 +30,7 @@ const ProductsTableView = ({products, setProduct, paginationProduct, header, onR
               <Tablecell>{Number(product.id).toLocaleString("fa-IR")}</Tablecell>
               <Tablecell><span className="font-medium text-zinc-800">{product.title}</span></Tablecell>
               <Tablecell>
-                <img src={product.img} alt={product.seo?.imageAlt || product.title} className="h-10 w-14 rounded-md border primary-border-color object-cover" />
+                <img src={resolveProductImg(product.img)} alt={product.seo?.imageAlt || product.title} width={56} height={40} loading="lazy" decoding="async" className="h-10 w-14 rounded-md border primary-border-color object-cover" />
               </Tablecell>
 
               <Tablecell>

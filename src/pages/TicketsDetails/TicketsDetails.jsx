@@ -8,6 +8,7 @@ import ticketsData, { ticketPriorities, ticketStatuses } from "../../data/ticket
 import { labelOf, priorityBadge, statusBadge } from "../../features/TicketsTable/TicketsTable";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import useTitle from "../../hooks/useTitle";
+import { AVATAR_URL } from "../../data/constants";
 
 function TicketsDetails() {
   useTitle("جزئیات تیکت");
@@ -61,8 +62,12 @@ function TicketsDetails() {
             {ticket.messages.map((message) => (
               <article key={message.id} className={clsx("flex gap-3", message.author === "support" && "flex-row-reverse")}>
                 <img
-                  src={message.author === "support" ? "/images/profile-avatar.jpg" : ticket.user.profile}
+                  src={message.author === "support" ? AVATAR_URL : ticket.user.profile}
                   alt={message.name}
+                  width={40}
+                  height={40}
+                  loading="lazy"
+                  decoding="async"
                   className="size-10 rounded-full object-cover shrink-0"
                 />
                 <div className={clsx(
@@ -108,7 +113,7 @@ function TicketsDetails() {
 
         <aside className="bg-white border primary-border-color rounded-xl p-5 shadow-sm space-y-5">
           <div className="flex items-center gap-3">
-            <img src={ticket.user.profile} alt={ticket.user.fullName} className="size-12 rounded-full object-cover" />
+            <img src={ticket.user.profile} alt={ticket.user.fullName} width={48} height={48} loading="lazy" decoding="async" className="size-12 rounded-full object-cover" />
             <div className="min-w-0">
               <p className="font-bold text-zinc-900 truncate">{ticket.user.fullName}</p>
               <p className="text-xs text-zinc-500 truncate" dir="ltr">{ticket.user.email}</p>

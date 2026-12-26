@@ -5,6 +5,10 @@ const UserCard = ({ fullName, email, profile }) => {
         <img
           src={profile}
           alt={fullName}
+          width={48}
+          height={48}
+          loading="lazy"
+          decoding="async"
           className="size-full object-cover"
         />
       </div>    

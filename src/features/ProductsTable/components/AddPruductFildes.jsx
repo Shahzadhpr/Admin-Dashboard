@@ -5,6 +5,7 @@ import {
   PRODUCT_IMAGE_ACCEPT,
   compressProductImage,
   isCustomProductImage,
+  resolveProductImg,
   validateProductImageFile,
 } from "../productImage";
 import {
@@ -135,12 +136,15 @@ const AddPruductFildes = ({ newProduct, onChange, errors = {}, onClearError }) =
 
         <div className="mt-2 flex flex-wrap items-center gap-4">
           <img
-            src={newProduct.img || DEFAULT_PRODUCT_IMG}
+            src={resolveProductImg(newProduct.img)}
             alt={
               newProduct.title
                 ? `عکس ${newProduct.title}`
                 : "پیش‌نمایش عکس محصول"
             }
+            width={112}
+            height={112}
+            decoding="async"
             className="size-28 shrink-0 rounded-lg border primary-border-color bg-zinc-50 object-cover"
           />
 

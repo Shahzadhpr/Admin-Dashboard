@@ -1,13 +1,18 @@
 import { FaEllipsisV } from "react-icons/fa"
 import { Link } from "react-router"
+import { resolveProductImg } from "../../ProductsTable/productImage"
 
 const ProductCart = ({ title, description, price, img }) => {
   return (
     <article className="flex duration-150 bg-white shadow-sm hover:bg-gradient-to-t hover:from-neutral-100/70 hover:scale-101 border primary-border-color p-3 rounded-md h-30 items-center grow gap-3 cursor-pointer">
       <div className="size-20! min-w-20 max-w-20">
         <img
-          src={img}
+          src={resolveProductImg(img)}
           alt={title}
+          width={80}
+          height={80}
+          loading="lazy"
+          decoding="async"
           className="size-full rounded-lg object-cover"
         />
       </div>

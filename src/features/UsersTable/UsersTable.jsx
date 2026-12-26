@@ -75,7 +75,7 @@ const UsersTable = ({ users, paginationUsers, setPaginationUsers, header, onEdit
             <Tablecell>{Number(user.id).toLocaleString("fa-IR")}</Tablecell>
             <Tablecell>
               <div className="flex items-center gap-2.5 min-w-0">
-                <img src={user.profile} alt={user.fullName} className="size-9 rounded-full object-cover shrink-0" />
+                <img src={user.profile} alt={user.fullName} width={36} height={36} loading="lazy" decoding="async" className="size-9 rounded-full object-cover shrink-0" />
                 <div className="min-w-0 leading-5">
                   <p className="font-semibold text-zinc-800 truncate">{user.fullName}</p>
                   <p className="text-xs text-zinc-500 truncate" dir="ltr">{user.email}</p>

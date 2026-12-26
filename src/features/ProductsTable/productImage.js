@@ -3,7 +3,15 @@
 // the product's existing `img` field (localStorage), so no model change
 // is needed when real uploads arrive later.
 
+import { PRODUCT_IMG } from "../../assets/defaultProductImage";
+
+// Sentinel stored in product data / localStorage for "no custom image";
+// renderers resolve it to the optimized embedded WebP via resolveProductImg,
+// so stored data stays small and existing records keep working.
 export const DEFAULT_PRODUCT_IMG = "/images/product-img.png";
+
+export const resolveProductImg = (img) =>
+  !img || img === DEFAULT_PRODUCT_IMG ? PRODUCT_IMG : img;
 
 export const MAX_PRODUCT_IMAGE_FILE_SIZE = 5 * 1024 * 1024; // 5 MB, before compression
 

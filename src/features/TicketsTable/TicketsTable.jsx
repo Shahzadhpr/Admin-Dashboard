@@ -39,7 +39,7 @@ const TicketsTable = ({ tickets, paginationTickets, setPaginationTickets, header
           </Tablecell>
           <Tablecell>
             <div className="flex items-center gap-2.5 min-w-0">
-              <img src={ticket.user.profile} alt={ticket.user.fullName} className="size-9 rounded-full object-cover shrink-0" />
+              <img src={ticket.user.profile} alt={ticket.user.fullName} width={36} height={36} loading="lazy" decoding="async" className="size-9 rounded-full object-cover shrink-0" />
               <div className="min-w-0 leading-5">
                 <p className="font-medium text-zinc-800 truncate">{ticket.user.fullName}</p>
                 <p className="text-xs text-zinc-500 truncate" dir="ltr">{ticket.user.email}</p>

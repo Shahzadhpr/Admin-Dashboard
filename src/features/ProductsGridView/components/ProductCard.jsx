@@ -4,6 +4,7 @@ import { BsEye, BsEyeSlash } from "react-icons/bs";
 import RemoveIcon from "../../ProductsTable/components/RemoveIcon";
 import ChangeVisibilityIcon from "../../ProductsTable/components/ChangeVisibilityIcon";
 import EditIcon from "../../ProductsTable/components/EditIcon";
+import { resolveProductImg } from "../../ProductsTable/productImage";
 
 const ProductCard = ({ product, onRemove, onToggleVisibility, onEdit }) => {
   return (
@@ -11,9 +12,13 @@ const ProductCard = ({ product, onRemove, onToggleVisibility, onEdit }) => {
       
       <header className="h-[200px] w-full overflow-hidden rounded-lg">
         <img
-          src={product.img}
+          src={resolveProductImg(product.img)}
           className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
           alt={product.seo?.imageAlt || product.title}
+          width={640}
+          height={360}
+          loading="lazy"
+          decoding="async"
         />
       </header>
 
