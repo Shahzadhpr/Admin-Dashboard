@@ -13,6 +13,11 @@ import {
   DEFAULT_PRODUCT_IMG,
   STORAGE_FULL_MESSAGE,
 } from "../../features/ProductsTable/productImage"
+import {
+  emptySeo,
+  normalizeProductSeo,
+  validateProductSeo,
+} from "../../features/ProductsTable/productSeo"
 
 const emptyProduct = () => ({
   id: createId(),
@@ -22,6 +27,7 @@ const emptyProduct = () => ({
   isPublished: false,
   price: "",
   entity: "",
+  seo: emptySeo(),
 })
 
 const isValidProduct = (product) =>
@@ -62,14 +68,21 @@ function Products() {
       setError("عنوان محصول، قیمت بیشتر از صفر و موجودی معتبر را وارد کنید.")
       return false
     }
+    const seoError = validateProductSeo(newProduct, allProduct)
+    if (seoError) {
+      setError("")
+      setFieldErrors({ [seoError.field]: seoError.message })
+      return false
+    }
     setError("")
+    const productToSave = normalizeProductSeo(newProduct, allProduct)
     const saved = setAllProduct((prev) => [
       ...prev,
       {
-        ...newProduct,
+        ...productToSave,
         id: Math.max(0, ...prev.map((p) => Number(p.id) || 0)) + 1,
-        price: Number(newProduct.price),
-        entity: Number(newProduct.entity),
+        price: Number(productToSave.price),
+        entity: Number(productToSave.entity),
       },
     ])
     if (saved === false) {
@@ -94,10 +107,13 @@ function Products() {
     if (!isValidProduct(updated)) {
       return "عنوان محصول، قیمت بیشتر از صفر و موجودی معتبر را وارد کنید."
     }
+    const seoError = validateProductSeo(updated, allProduct)
+    if (seoError) return seoError
+    const productToSave = normalizeProductSeo(updated, allProduct)
     const saved = setAllProduct((prev) =>
       prev.map((product) =>
         product.id === updated.id
-          ? { ...updated, price: Number(updated.price), entity: Number(updated.entity) }
+          ? { ...productToSave, price: Number(productToSave.price), entity: Number(productToSave.entity) }
           : product
       )
     )

@@ -13,7 +13,7 @@ const ProductCard = ({ product, onRemove, onToggleVisibility, onEdit }) => {
         <img
           src={product.img}
           className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-          alt={product.title}
+          alt={product.seo?.imageAlt || product.title}
         />
       </header>
 

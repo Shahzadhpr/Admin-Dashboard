@@ -1,5 +1,5 @@
-import { useId, useRef, useState } from "react";
-import { BiImageAdd, BiTrashAlt } from "react-icons/bi";
+import { useEffect, useId, useRef, useState } from "react";
+import { BiChevronDown, BiImageAdd, BiTrashAlt } from "react-icons/bi";
 import {
   DEFAULT_PRODUCT_IMG,
   PRODUCT_IMAGE_ACCEPT,
@@ -7,10 +7,25 @@ import {
   isCustomProductImage,
   validateProductImageFile,
 } from "../productImage";
+import {
+  META_DESCRIPTION_MAX_LENGTH,
+  SEO_TITLE_MAX_LENGTH,
+  SLUG_PATTERN,
+  SLUG_PATTERN_MESSAGE,
+  emptySeo,
+  seoDefaults,
+} from "../productSeo";
 
 const AddPruductFildes = ({ newProduct, onChange, errors = {}, onClearError }) => {
   const [imageError, setImageError] = useState("");
   const [isProcessingImage, setIsProcessingImage] = useState(false);
+  const [isSeoOpen, setIsSeoOpen] = useState(false);
+
+  // A slug error from the submit handler must be visible, not hidden
+  // inside the collapsed SEO section.
+  useEffect(() => {
+    if (errors.slug) setIsSeoOpen(true);
+  }, [errors.slug]);
   const fileInputRef = useRef(null);
   const fileInputId = useId();
 
@@ -74,6 +89,39 @@ const AddPruductFildes = ({ newProduct, onChange, errors = {}, onClearError }) =
   const hasCustomImage = isCustomProductImage(newProduct.img);
   const visibleImageError = imageError || errors.img;
   const maxImageMb = (5).toLocaleString("fa-IR");
+
+  const seo = { ...emptySeo(), ...newProduct.seo };
+  const defaults = seoDefaults(newProduct);
+
+  const onSeoChange = (key, value) => {
+    if (key === "slug") onClearError?.("slug");
+    onChange({ ...newProduct, seo: { ...seo, [key]: value } });
+  };
+
+  const slugPatternError =
+    seo.slug.trim() && !SLUG_PATTERN.test(seo.slug.trim())
+      ? SLUG_PATTERN_MESSAGE
+      : "";
+  const visibleSlugError = errors.slug || slugPatternError;
+
+  const charCounter = (value, maxLength) => {
+    const length = value.length;
+    const colorClass =
+      length > maxLength
+        ? "text-red-500"
+        : length >= maxLength * 0.9
+          ? "text-amber-600"
+          : "text-zinc-400";
+    return (
+      <span className={`text-xs ${colorClass}`}>
+        {length.toLocaleString("fa-IR")} / {maxLength.toLocaleString("fa-IR")}{" "}
+        نویسه
+      </span>
+    );
+  };
+
+  const seoLabelClass = "text-sm font-medium text-zinc-700 select-none";
+  const seoHintClass = "mt-2 text-xs leading-5 text-zinc-500";
 
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -185,6 +233,126 @@ const AddPruductFildes = ({ newProduct, onChange, errors = {}, onClearError }) =
           )}
         </div>
       ))}
+
+      <section className="rounded-lg border primary-border-color md:col-span-2">
+        <button
+          type="button"
+          aria-expanded={isSeoOpen}
+          onClick={() => setIsSeoOpen((open) => !open)}
+          className="flex w-full items-center justify-between gap-2 px-4 py-3 text-start cursor-pointer"
+        >
+          <span className="text-sm font-bold text-zinc-800">
+            سئو <span className="font-normal text-zinc-500">(اختیاری)</span>
+          </span>
+          <BiChevronDown
+            aria-hidden="true"
+            className={`text-xl text-zinc-500 transition-transform duration-200 ${isSeoOpen ? "rotate-180" : ""}`}
+          />
+        </button>
+
+        {isSeoOpen && (
+          <div className="grid grid-cols-1 gap-5 border-t primary-border-color px-4 py-5 md:grid-cols-2">
+            <div>
+              <label className={seoLabelClass}>اسلاگ (نشانی محصول)</label>
+              <input
+                type="text"
+                dir="ltr"
+                placeholder={defaults.slug || "product-name"}
+                className={`${inputClass} text-start`}
+                value={seo.slug}
+                onChange={(event) => onSeoChange("slug", event.target.value)}
+              />
+              {visibleSlugError ? (
+                <p role="alert" className="mt-2 text-sm text-red-500">
+                  {visibleSlugError}
+                </p>
+              ) : (
+                <p className={seoHintClass}>
+                  خالی بماند، خودکار از عنوان محصول ساخته می‌شود. فقط حروف
+                  کوچک انگلیسی، عدد و خط تیره.
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label className={seoLabelClass}>کلمه کلیدی اصلی</label>
+              <input
+                type="text"
+                placeholder="کلمه کلیدی اصلی را وارد کنید..."
+                className={inputClass}
+                value={seo.keyword}
+                onChange={(event) => onSeoChange("keyword", event.target.value)}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <div className="flex items-center justify-between gap-2">
+                <label className={seoLabelClass}>عنوان سئو</label>
+                {charCounter(
+                  seo.seoTitle || defaults.seoTitle,
+                  SEO_TITLE_MAX_LENGTH
+                )}
+              </div>
+              <input
+                type="text"
+                placeholder={defaults.seoTitle || "عنوان سئو را وارد کنید..."}
+                className={inputClass}
+                value={seo.seoTitle}
+                onChange={(event) => onSeoChange("seoTitle", event.target.value)}
+              />
+              {!seo.seoTitle && (
+                <p className={seoHintClass}>
+                  خالی بماند، از عنوان محصول استفاده می‌شود.
+                </p>
+              )}
+            </div>
+
+            <div className="md:col-span-2">
+              <div className="flex items-center justify-between gap-2">
+                <label className={seoLabelClass}>توضیح متا</label>
+                {charCounter(
+                  seo.metaDescription || defaults.metaDescription,
+                  META_DESCRIPTION_MAX_LENGTH
+                )}
+              </div>
+              <textarea
+                placeholder={
+                  defaults.metaDescription || "توضیح متا را وارد کنید..."
+                }
+                className={`${inputClass} min-h-[90px] resize-none py-3`}
+                value={seo.metaDescription}
+                onChange={(event) =>
+                  onSeoChange("metaDescription", event.target.value)
+                }
+              />
+              {!seo.metaDescription && (
+                <p className={seoHintClass}>
+                  خالی بماند، از توضیحات محصول ساخته می‌شود.
+                </p>
+              )}
+            </div>
+
+            <div className="md:col-span-2">
+              <label className={seoLabelClass}>متن جایگزین عکس (alt)</label>
+              <input
+                type="text"
+                placeholder={
+                  defaults.imageAlt || "متن جایگزین عکس را وارد کنید..."
+                }
+                className={inputClass}
+                value={seo.imageAlt}
+                onChange={(event) => onSeoChange("imageAlt", event.target.value)}
+              />
+              {!seo.imageAlt.trim() && (
+                <p className="mt-2 text-xs leading-5 text-amber-600">
+                  متن جایگزین خالی است؛ برای سئو و دسترسی‌پذیری بهتر است پر
+                  شود. خالی بماند، از عنوان محصول استفاده می‌شود.
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
     </div>
   );
 };

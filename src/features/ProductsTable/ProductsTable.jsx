@@ -15,6 +15,7 @@ import clsx from "clsx"
 import { useState } from "react"
 import useLocalStorage from "../../hooks/useLocalStorage"
 import { STORAGE_FULL_MESSAGE } from "./productImage"
+import { normalizeProductSeo, validateProductSeo } from "./productSeo"
 
 function ProductsTable() {
 
@@ -47,9 +48,12 @@ function ProductsTable() {
     if (!updated.title?.trim() || Number(updated.price) <= 0) {
       return "عنوان محصول و قیمت بیشتر از صفر را وارد کنید."
     }
+    const seoError = validateProductSeo(updated, allProducts)
+    if (seoError) return seoError
+    const productToSave = normalizeProductSeo(updated, allProducts)
     const saved = setAllProducts((prev) => prev.map(product =>
       product.id === updated.id
-        ? {...updated, price: Number(updated.price), entity: Number(updated.entity)}
+        ? {...productToSave, price: Number(productToSave.price), entity: Number(productToSave.entity)}
         : product
     ))
     if (saved === false) return { field: "img", message: STORAGE_FULL_MESSAGE }
